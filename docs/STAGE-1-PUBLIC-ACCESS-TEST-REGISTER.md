@@ -579,3 +579,28 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+
+## ParlayAPI public recheck — 29 November 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-HEALTH-2026-11-29 | Public no-key GET /v1/meta/source-quality | **PARTIAL — aggregator health metadata** | Retrieved 29 Nov; response generated 2026-11-28T18:24:36.370Z for a 10-minute window. 46 total, 40 returned, 32 archive, 0 latest-state, 14 pulse-only; reachability 42 OK / 1 degraded / 3 breach; price-write 29 OK / 2 degraded / 1 breach / 14 missing. Compared with 27 Nov 06:09:59.353Z (28 / 4 / 0 / 14 price-write), OK +1, degraded -2, breach +1, missing unchanged. The 40 returned count does not reconcile with 32 archive plus 14 pulse-only. No target-event linkage. |
+| PUB-PARLAY-SIXSPORT-CATALOGUE-2026-11-29 | Public no-key GET /v1/sports | **PASS — snapshot only / PARTIAL for global coverage** | Actual response retrieved 29 Nov; active examples visible in soccer, tennis, basketball, golf, cricket and NRL Rugby League. No exhaustive country/competition export or pagination sequence; no Rugby Union key or exact soccer_south_africa_premier_league key found in this response. Alternate/inactive keys are not excluded. |
+| PUB-PARLAY-BOOKMAKER-REGISTRY-2026-11-29 | Public no-key GET /v1/bookmakers | **PARTIAL — registry only** | Actual response retrieved 29 Nov; configured source keys/regions/endpoints only. Betway Mozambique is marked status=active but data_status=no_data; no target-event offer established. |
+| PUB-PARLAY-WIDGET-SIXSPORT-2026-11-29 | Keyless h2h widget; EPL/ATP/NBA/PGA/IPL/NRL | **NOT TESTED** | Six URLs attempted through the public review retrieval interface; all inaccessible with no HTTP status or response body. This is not evidence of provider HTTP failures. No live market tuple or observed price timestamp claimed. |
+| PUB-PARLAY-DOCS-ACCESS-RIGHTS-2026-11-29 | Current official pricing, event/odds schema and widget terms | **PARTIAL — documentation only** | Docs advertise $0/no-card Free tier with 1,000 credits/month; /v1/sports and /v1/sports/{key}/events are zero-credit, while full odds are metered and quick-start requires an API key. Event schema documents id/canonical_event_id and nullable commencement time; bookmaker blocks document last_update_ms/stale_seconds. Keyless widget is h2h-only with visible attribution; broader display, redistribution, sublicensing, derived products and SLA require separate signed terms. No account entitlement or OctaNet-specific rights verified. |
+
+### Interpretation
+
+The latest accessible 29 Nov recheck provides a newer source-health timestamp than the 27 Nov register, but it is generated 28 Nov 18:24:36Z. Price-write visibility is mixed: one additional OK classification, two fewer degraded, one breach, and 14 missing remain. The source-count discrepancy is unresolved. Catalogue and bookmaker registry remain discovery/configuration evidence only. Six widget URLs were inaccessible through the review retrieval interface; retain **NOT TESTED**, not provider failure.
+
+Updated disposition: public six-category catalogue **PASS — snapshot only**; country/competition completeness **PARTIAL**; global catalogue pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport event samples **NOT TESTED**; actual event-market availability and bookmaker/event/market/selection tuple **NOT TESTED**; identity/timestamp validation **PARTIAL — schema documentation only**; independent results **PARTIAL** from prior bounded football cross-check; rights **PARTIAL**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Odds remain market context only and never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
