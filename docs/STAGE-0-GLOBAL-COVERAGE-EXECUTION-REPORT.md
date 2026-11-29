@@ -968,3 +968,52 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+
+## ParlayAPI public recheck — 29 November 2026
+
+Execution: public unauthenticated GETs for source health, active sport keys and bookmaker registry, plus current official documentation. Six documented keyless h2h widget URLs were attempted through the public review retrieval interface. No account was created, no API key was used, no metered odds request was made, and no purchase or production integration occurred.
+
+### Latest accessible source-health observation
+
+The public GET /v1/meta/source-quality response retrieved on 29 Nov reports generated_at_ms corresponding to **2026-11-28T18:24:36.370Z**, for a 10-minute observation window. It reports 46 total sources, 40 returned, 32 archive sources, 0 latest-state sources, 14 pulse-only sources; reachability **42 OK / 1 degraded / 3 breach / 0 stale**; price-write classifications **29 OK / 2 degraded / 1 breach / 0 stale / 14 missing**.
+
+Compared with the last recorded 27 Nov 06:09:59.353Z observation (reachability 41 / 3 / 2; price-write 28 / 4 / 0 / 14), price-write OK increases by one, degraded decreases by two, one breach appears, and missing remains 14. Reachability has one more OK, two fewer degraded and one more breach. This is a mixed, modest change in aggregator health, not evidence of a target-event bookmaker offer. The response timestamp is 28 Nov 18:24:36Z; no newer generated timestamp was returned in this review. The 40 returned-source count still does not reconcile with 32 archive plus 14 pulse-only sources; preserve the discrepancy.
+
+Price-write classifications are aggregator-level archive/health metadata. They do not identify an OctaNet fixture or provide a complete bookmaker/event/market/selection tuple. Reachability pulses are not price delivery.
+
+### Catalogue and bookmaker registry recheck
+
+The public no-key GET /v1/sports response retrieved on 29 Nov again exposes active examples in soccer, tennis, basketball, golf, cricket and Rugby League. The rugby example is NRL Rugby League only. A search of this response did not find a Rugby Union key or the exact key soccer_south_africa_premier_league; alternate keys and inactive competitions are not excluded. This is an active-key snapshot, not an exhaustive worldwide country/competition catalogue or proof of upcoming events or markets.
+
+The public no-key GET /v1/bookmakers response retrieved on 29 Nov remains registry/configuration evidence. Betway Mozambique is listed as active but data_status=no_data. No target-event bookmaker offer was established.
+
+### Widget, event contract, pagination and rights
+
+Six documented keyless widget URLs were attempted on 29 Nov for soccer EPL, ATP, NBA, PGA Championship, IPL and NRL. All six were inaccessible through the review retrieval interface; no HTTP status or response body was returned. Record these as **NOT TESTED**, not provider HTTP failures. No live market payload or observed price timestamp is claimed.
+
+Current official docs advertise a $0 Free tier with 1,000 monthly credits and no card; /v1/sports and /v1/sports/{key}/events are listed as zero-credit, while full odds requests are metered and the quick-start requires an API key. Docs describe event id/canonical_event_id, teams and commencement time; commencement can be null when unreported. Bookmaker blocks document last_update_ms and stale_seconds. These are response-contract and public-plan statements only: no six-sport event or odds payload was captured, so no identity/timestamp validation was executed. Pagination/completeness controls found in the docs are in the Player Props section; no global sport/event catalogue pagination sequence was executed. The keyless widget is h2h-only, limited to next games/up to four major US books, cached about one minute and requires visible attribution. Broader customer-facing display, redistribution, sublicensing, derived products and SLA require separate signed terms.
+
+### Updated disposition
+
+- Public six-category active-key catalogue: **PASS — snapshot only**; worldwide completeness **PARTIAL**.
+- Global catalogue pagination and exhaustive event enumeration: **NOT TESTED**.
+- Country/competition coverage: **PARTIAL**; soccer examples are broader, golf/cricket/Rugby League remain narrow, and Rugby Union/Sevens are not established.
+- Public bookmaker registry: **PARTIAL — configuration metadata only**; Betway Mozambique remains explicitly no-data.
+- Aggregator source health: **PARTIAL**; latest accessible snapshot has 29 price-write OK, 2 degraded, 1 breach and 14 missing, with no target-event linkage.
+- Six-sport keyless widget attempts: **NOT TESTED**; no status/body was returned by the review interface.
+- Upcoming six-sport event samples: **NOT TESTED**; prior bounded completed/historical samples remain partial.
+- Sport-specific fields and event identity/timestamp checks: **PARTIAL — documentation contract only; no live payload validation**.
+- Independent result verification: **PARTIAL** from the previously recorded single football score cross-check; no new independent result sample.
+- Actual bookmaker/event/market/selection identifiers and observed price timestamps: **NOT TESTED**.
+- Package/account entitlement: **BLOCKED**; public free-tier documentation is not account proof.
+- Data rights: **PARTIAL / NOT APPROVED**; broader OctaNet use requires written scope confirmation.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only and never sporting evidence or model features.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
