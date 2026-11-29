@@ -747,3 +747,20 @@ Disposition: catalogue **PASS — snapshot only**; worldwide completeness **PART
 Fixture discovery, bookmaker-market availability, sporting evidence and prediction eligibility remain separate. Odds remain market context only, never sporting evidence or model features.
 
 References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://api.parlay-api.com/docs
+
+
+## ParlayAPI public source-health and coverage recheck — 29 November 2026
+
+The latest accessible public source-health response was retrieved 29 Nov and generated at **2026-11-28T18:24:36.370Z** for a 10-minute window. It reports 46 total / 40 returned sources, 32 archive, 0 latest-state and 14 pulse-only; reachability 42 OK / 1 degraded / 3 breach; price-write **29 OK / 2 degraded / 1 breach / 14 missing**. Compared with the last recorded 27 Nov 06:09:59.353Z response (28 / 4 / 0 / 14 price-write), OK rises by one, degraded falls by two, one breach appears and missing remains 14. The 40 returned count remains inconsistent with 32 archive plus 14 pulse-only. No newer generated timestamp was returned in this review.
+
+This is aggregator-level health metadata only. It does not identify an OctaNet event or provide bookmaker/event/market/selection identifiers and an observed price timestamp. It must not be treated as proof of actual market availability.
+
+The public no-key sports catalogue retrieved 29 Nov still exposes active examples in all six broad categories, but only NRL Rugby League is established in the returned rugby entries; no Rugby Union key or exact soccer_south_africa_premier_league key was found in this response. Alternate or inactive keys are not excluded. The public bookmaker registry remains configuration metadata; Betway Mozambique is marked active but data_status=no_data.
+
+Six keyless h2h widget URLs (EPL, ATP, NBA, PGA Championship, IPL and NRL) were attempted through the review retrieval interface on 29 Nov. All were inaccessible without an HTTP status or response body. Mark **NOT TESTED**, not provider failure. No live event-market tuple was captured.
+
+Current documentation advertises a $0/no-card Free tier with 1,000 monthly credits; sports/events catalogue endpoints are zero-credit and full odds requests are metered. It documents event ids/canonical_event_id, nullable commencement time and bookmaker freshness fields last_update_ms/stale_seconds. These are plan/schema claims only; no six-sport raw event or odds payload was obtained. Widget permission is narrow h2h display with visible attribution; broader customer-facing display, redistribution, sublicensing, derived products and SLA require separate signed terms.
+
+Disposition: public six-category catalogue **PASS — snapshot only**; global coverage **PARTIAL**; pagination **NOT TESTED**; bookmaker registry **PARTIAL**; aggregator health **PARTIAL**; actual event-market availability **NOT TESTED**; package/account entitlements **BLOCKED**; rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
+
+References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://api.parlay-api.com/docs
