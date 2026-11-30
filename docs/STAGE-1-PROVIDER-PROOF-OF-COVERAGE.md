@@ -764,3 +764,23 @@ Current documentation advertises a $0/no-card Free tier with 1,000 monthly credi
 Disposition: public six-category catalogue **PASS — snapshot only**; global coverage **PARTIAL**; pagination **NOT TESTED**; bookmaker registry **PARTIAL**; aggregator health **PARTIAL**; actual event-market availability **NOT TESTED**; package/account entitlements **BLOCKED**; rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
 
 References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://api.parlay-api.com/docs
+
+## ParlayAPI public recheck — 30 November 2026
+
+The latest accessible public `GET /v1/meta/source-quality` response retrieved 30 Nov was generated at **2026-11-29T15:19:36.994Z** for a 10-minute window. It reports 46 total / 40 returned sources, **0 archive**, 0 latest-state and **46 pulse-only**; reachability **40 OK / 4 degraded / 2 breach**; price-write **0 OK / 0 degraded / 0 breach / 0 stale / 46 missing**.
+
+Compared with the prior accessible 28 Nov 18:24:36.370Z response (32 archive, 14 pulse-only; reachability 42 / 1 / 3; price-write 29 / 2 / 1 / 14), archive-backed price-write visibility has materially deteriorated for this observation window. This is aggregator health metadata, not proof of universal market absence and not a target-event offer. The response's 40 returned count remains inconsistent with 46 pulse-only sources. No newer generated timestamp was returned.
+
+The current public sports catalogue still shows active examples in soccer, tennis, basketball, golf, cricket and NRL Rugby League. The exact South Africa Premier League key and a Rugby Union key were not found in this snapshot; alternate/inactive keys are not excluded. The public bookmaker registry remains configuration metadata; Betway Mozambique, Bookmaker.eu and Betway UK are explicitly marked `data_status=no_data` (the registry distinguishes the UK Betway source from a separate default-off Betway Africa source). Sportsbet AU is also marked no-data. No target-event offer is established.
+
+Official docs list `GET /v1/sports/{key}/events` as zero-credit, but six representative event URLs (EPL, ATP, NBA, PGA Championship, IPL, NRL) were inaccessible through the review retrieval interface without HTTP status or response body. Mark **NOT TESTED**, not provider failure. Six keyless widget URLs for the same sports were likewise inaccessible. No actual event or market payload was obtained. The docs' pagination/completeness controls are for Player Props, not proof of global sports/event catalogue pagination.
+
+Disposition: public six-category catalogue **PASS — snapshot only**; worldwide completeness and country/competition coverage **PARTIAL**; global catalogue pagination **NOT TESTED**; bookmaker registry **PARTIAL**; aggregator price-write visibility **FAIL for this observation window**; event and widget retrieval attempts **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport samples **NOT TESTED**; actual event-market availability and complete bookmaker/event/market/selection tuples **NOT TESTED**; rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
