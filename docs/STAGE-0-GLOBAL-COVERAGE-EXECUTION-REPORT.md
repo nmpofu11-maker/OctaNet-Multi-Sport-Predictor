@@ -1017,3 +1017,57 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+## ParlayAPI public recheck — 30 November 2026
+
+Execution: unauthenticated public retrieval of source health, active sports catalogue and bookmaker registry, plus current official documentation. Six documented zero-credit event-catalogue URLs and six keyless widget URLs were attempted through the review retrieval interface. The interface returned no HTTP status or response body for those twelve URLs; these are **NOT TESTED**, not provider HTTP failures. No API key was used, no metered odds request was made, and no purchase or production integration occurred.
+
+### Latest accessible source-health observation
+
+The public `GET /v1/meta/source-quality` response retrieved on 30 Nov contains `generated_at_ms=1795965576994`, corresponding to **2026-11-29T15:19:36.994Z**, for a 10-minute observation window. No newer generated timestamp was returned in this review.
+
+It reports 46 total sources, 40 returned, **0 archive sources**, 0 latest-state sources and **46 pulse-only sources**. Reachability classifications are **40 OK / 4 degraded / 2 breach / 0 stale / 0 missing**. Price-write classifications are **0 OK / 0 degraded / 0 breach / 0 stale / 46 missing**.
+
+Compared with the prior accessible observation generated 2026-11-28T18:24:36.370Z (32 archive, 14 pulse-only; reachability 42 / 1 / 3; price-write 29 / 2 / 1 / 14), this is a material deterioration in archive-backed price-write visibility for the reported window: archive sources fall from 32 to 0 and all 46 price-write classifications are missing. Reachability also changes to 40 / 4 / 2. This does **not** prove that no bookmaker anywhere has a market; it means this ParlayAPI response supplies no archive-backed price-write evidence in its stated observation window. Reachability pulses are not price delivery.
+
+The response still reports 40 returned sources while listing 46 pulse-only sources. Preserve this unresolved count discrepancy.
+
+### Current catalogue and bookmaker registry
+
+The public no-key `GET /v1/sports` response was retrieved on 30 Nov. It still shows active examples across soccer, tennis, basketball, golf, cricket and Rugby League: ATP/WTA/French Open; NBA/WNBA/NCAAB/EuroLeague; PGA Championship; IPL/Test Matches; NRL; and multiple soccer competitions. The returned rugby key is NRL Rugby League. A search of this response did not find an exact `soccer_south_africa_premier_league` key or a Rugby Union key; alternate/inactive keys are not excluded. This is an active-key snapshot, not an exhaustive worldwide country/competition catalogue or proof of upcoming events.
+
+The public `GET /v1/bookmakers` registry remains configuration and endpoint metadata, not an event-level offer. Betway Mozambique and Bookmaker.eu are explicitly `data_status=no_data`; Betway UK is also marked `data_status=no_data`, with registry notes distinguishing its UK source from a separate default-off Betway Africa source (ZA/NG/GH/KE). Sportsbet AU is also marked no-data. These entries do not establish actual offers in any target event.
+
+### Event endpoint and widget retrieval attempts
+
+Official docs list `GET /v1/sports/{key}/events` as zero-credit and describe event IDs, `canonical_event_id`, teams and nullable `commence_time`. Six representative event URLs were attempted for soccer EPL, ATP, NBA, PGA Championship, IPL and NRL. The review retrieval interface returned inaccessible/no response for all six, with no HTTP status or response body. This is not an HTTP-level API test and must remain **NOT TESTED**. No actual upcoming event payload or identity/timestamp validation was obtained.
+
+Six documented keyless widget URLs were also attempted for the same sport examples; all were inaccessible through the review retrieval interface without HTTP status or response body. Retain **NOT TESTED**, not provider failure. No live bookmaker offer or observed price timestamp was captured.
+
+The current docs' `limit`/`offset` and completeness headers apply to the Player Props endpoint. They do not demonstrate exhaustive pagination of the global sports or event catalogue. No cursor/page sequence was executed.
+
+### Updated disposition
+
+- Public six-category active-key catalogue: **PASS — snapshot only**; worldwide completeness **PARTIAL**.
+- Country/competition coverage: **PARTIAL**; soccer examples are broader, while golf, cricket and Rugby League examples remain narrow; Rugby Union/Sevens and an exact South Africa Premier League key are not established in this snapshot.
+- Global sports/event catalogue pagination and exhaustive event enumeration: **NOT TESTED**.
+- Public bookmaker registry: **PARTIAL — configuration metadata only**; multiple entries explicitly report no data.
+- Aggregator source health: **FAIL — archive-backed price-write visibility for this observation window; PARTIAL for reachability**. No target-event linkage.
+- Six-sport event endpoint retrieval attempts: **NOT TESTED**; no HTTP response was obtained.
+- Six-sport keyless widget attempts: **NOT TESTED**; no HTTP response was obtained.
+- Upcoming event samples across six sports: **NOT TESTED**.
+- Completed/historical evidence: **PARTIAL** from earlier bounded football and Cricsheet audits only; no new sample.
+- Sport-specific fields and identity/timestamp checks: **PARTIAL — documentation contract only; no live payload validation**.
+- Independent result verification: **PARTIAL** from the previously recorded bounded football cross-check; no new independent result sample.
+- Actual bookmaker/event/market/selection identifiers and observed price timestamps: **NOT TESTED**.
+- Package/account entitlement: **BLOCKED**; public free-tier documentation is not account proof.
+- Data rights: **PARTIAL / NOT APPROVED**; broader OctaNet use requires written scope confirmation.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only and never sporting evidence or model features.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
