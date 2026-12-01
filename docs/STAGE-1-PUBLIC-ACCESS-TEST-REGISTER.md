@@ -631,3 +631,30 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+## ParlayAPI public access recheck — 1 December 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-HEALTH-2026-12-01 | Public no-key `GET /v1/meta/source-quality` | **PARTIAL — aggregator health metadata** | Retrieved 1 Dec; generated 2026-12-01T05:39:12.470Z for a 10-minute window. 45 total, 40 returned, 31 archive, 0 latest-state, 14 pulse-only; reachability 43 OK / 1 degraded / 1 breach; price-write 31 OK / 0 degraded / 0 breach / 14 missing. Compared with 30 Nov generated 2026-11-29T15:19:36.994Z (0 archive, 46 pulse-only; price-write 0 OK / 46 missing), archive-backed price-write visibility recovered for this window. The 40 returned count remains inconsistent with 31 archive + 14 pulse-only. No target-event linkage or market tuple. |
+| PUB-PARLAY-SIXSPORT-CATALOGUE-2026-12-01 | Public no-key `GET /v1/sports` | **PASS — snapshot only / PARTIAL for global coverage** | Actual public JSON retrieved 1 Dec; active examples remain visible across soccer, tennis, basketball, golf, cricket and NRL Rugby League. Examples include FIFA World Cup 2026/domestic soccer keys, ATP/WTA/French Open, NBA/WNBA/NCAAB/EuroLeague, PGA Championship, IPL/Test and NRL. No exhaustive country/competition export or global pagination sequence; Rugby Union/Sevens not established. |
+| PUB-PARLAY-BOOKMAKER-REGISTRY-2026-12-01 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry only** | Actual public registry retrieved 1 Dec. It remains configuration/source metadata, not a target-event offer. Betway Mozambique is listed active but explicitly `data_status=no_data`. |
+| PUB-PARLAY-EVENTS-SIXSPORT-2026-12-01 | Documented `GET /v1/sports/{key}/events`; representative six-sport samples | **NOT TESTED** | No authorised API key/account was available. Although docs list the catalogue endpoint as zero-credit, the quick-start demonstrates API-key authentication. No request was made; no upcoming event payload, sport-specific field validation or event identity/timestamp check is claimed. |
+| PUB-PARLAY-MARKET-TUPLE-SIXSPORT-2026-12-01 | Actual bookmaker/event/market/selection offer and timestamp | **NOT TESTED** | No event payload or event-level bookmaker offer was obtained. No bookmaker ID, event ID, market ID, selection ID, observed price or price timestamp is claimed. |
+| PUB-PARLAY-DOCS-ACCESS-RIGHTS-2026-12-01 | Current official pricing, endpoint and widget documentation | **PARTIAL — documentation only** | Public docs continue to advertise $0/no-card Free tier and zero-credit sports/events catalogue endpoints, but account entitlement is not verified and API-key access remains unavailable. Full odds are metered and were not requested. Widget permission is narrow h2h display with visible attribution; broader display, redistribution, sublicensing, derived products and SLA require separate signed terms. No OctaNet-specific rights approval. |
+
+### Interpretation
+
+The 1 Dec public source-health response is a material recovery from the last accessible 30 Nov observation for archive-backed price-write visibility: 31 OK and 14 missing, versus 0 OK and 46 missing. This is aggregator-level health only and is not proof that any particular OctaNet fixture has an actual bookmaker market. The returned-source count remains inconsistent with archive plus pulse-only totals.
+
+The current active-key catalogue still establishes examples in all six broad categories, but not worldwide completeness. The registry remains configuration metadata. No authorised account/key was available, so the six-sport event endpoint was not called; no upcoming event samples or event identity/timestamp checks were performed. The previous 30 Nov keyless-widget retrieval attempts remain **NOT TESTED** because the review interface returned no HTTP status or response body; no provider failure is inferred.
+
+Updated disposition: public six-category catalogue **PASS — snapshot only**; worldwide/country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport events **NOT TESTED**; completed/historical samples **PARTIAL** from bounded prior work; sport-specific fields and identity/timestamp validation **PARTIAL — schema only**; independent results **PARTIAL** from prior bounded football cross-check; actual bookmaker-market availability and bookmaker/event/market/selection tuple **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
