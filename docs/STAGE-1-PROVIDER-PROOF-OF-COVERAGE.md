@@ -784,3 +784,19 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+## ParlayAPI public source-health and coverage recheck — 1 December 2026
+
+A fresh unauthenticated public source-health response retrieved 1 Dec was generated at **2026-12-01T05:39:12.470Z** for a 10-minute window. It reports 45 total / 40 returned sources, 31 archive, 0 latest-state, 14 pulse-only; reachability **43 OK / 1 degraded / 1 breach**; price-write **31 OK / 0 degraded / 0 breach / 14 missing**.
+
+Compared with the latest accessible 30 Nov response generated 2026-11-29T15:19:36.994Z (0 archive, 46 pulse-only; price-write 0 OK / 46 missing), archive-backed price-write visibility has recovered for this window. This remains aggregator-level health only. It does not identify an OctaNet event, bookmaker offer, market/selection identifiers or an observed price timestamp. The 40 returned count remains inconsistent with 31 archive plus 14 pulse-only (45); preserve the discrepancy.
+
+The public active-key catalogue retrieved 1 Dec still exposes examples in soccer, tennis, basketball, golf, cricket and Rugby League: FIFA World Cup 2026/domestic soccer keys; ATP/WTA/French Open; NBA/WNBA/NCAAB/EuroLeague; PGA Championship; IPL/Test; and NRL. This is a snapshot, not global completeness. The returned rugby example is Rugby League; Rugby Union/Sevens coverage is not established. The public bookmaker registry remains configuration metadata; Betway Mozambique is active but explicitly `data_status=no_data`.
+
+No authorised account/API key was available. No API-key-gated six-sport event call or metered odds request was made. The event schema and free-tier/zero-credit endpoint statements remain documentation only; global pagination was not executed. No event-market tuple or live event identity/timestamp validation is claimed.
+
+Disposition: public six-category catalogue **PASS — snapshot only**; worldwide completeness **PARTIAL**; global pagination **NOT TESTED**; registry **PARTIAL**; source-health **PARTIAL — recovery to 31 archive-backed price-write OK / 14 missing for this window**; account entitlement **BLOCKED**; upcoming six-sport event samples **NOT TESTED**; actual event-market availability and complete bookmaker/event/market/selection tuples **NOT TESTED**; rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Fixture discovery, bookmaker-market availability, sporting evidence and prediction eligibility remain separate. Odds remain market context only, never sporting evidence or model features.
+
+References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://api.parlay-api.com/docs
