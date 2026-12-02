@@ -1119,3 +1119,36 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+## ParlayAPI public source-health and coverage recheck — 2 December 2026
+
+A fresh unauthenticated public `GET /v1/meta/source-quality` response was retrieved on 2 Dec. Its `generated_at_ms` converts to **2026-12-01T19:11:54.266Z** and describes a 10-minute observation window. It reports 46 total sources, 40 returned, 32 archive, 0 latest-state, 0 latest-state-only and 14 pulse-only. Reachability counts are **42 OK / 2 degraded / 2 breach / 0 stale / 0 missing**. Price-write counts are **31 OK / 1 degraded / 0 breach / 0 stale / 14 missing**.
+
+Compared with the prior 1 Dec observation generated at 2026-12-01T05:39:12.470Z (45 total, 40 returned, 31 archive, 14 pulse-only; reachability 43 / 1 / 1; price-write 31 / 0 / 0 / 14), archive count increased by one, price-write OK remained 31, one source moved into degraded, and 14 remain missing. Reachability OK decreased by one, degraded increased by one and breach increased by one. The 40 returned count still does not reconcile with 32 archive + 14 pulse-only (46). Preserve this discrepancy.
+
+The public `GET /v1/sports` catalogue retrieved during this review continues to expose active examples in all six broad categories: soccer, tennis, basketball, golf, cricket and Rugby League. This is an active-key snapshot only, not an exhaustive worldwide country/competition export or a completed pagination test. The latest accessible bookmaker registry remains configuration metadata; Betway Mozambique is marked active but `data_status=no_data`. No target-event bookmaker offer is established.
+
+No authorised provider account/API key was available. No API-key-gated event call or metered odds request was made. No upcoming event payload, sport-specific live-field validation, event identity/timestamp match, bookmaker/event/market/selection tuple or observed price timestamp was captured. The source-health response is aggregator-level metadata and has no target-event linkage.
+
+### Updated disposition
+
+- Public six-category catalogue: **PASS — snapshot only**; worldwide/country/competition completeness **PARTIAL**.
+- Global sports/event pagination: **NOT TESTED**.
+- Public bookmaker registry: **PARTIAL — configuration metadata only**; no event-level offer.
+- Aggregator source health: **PARTIAL — 31 price-write OK / 1 degraded / 14 missing** for this window; not proof of target-event market availability.
+- Package/account entitlement: **BLOCKED**; public free-tier documentation is not account proof.
+- Upcoming six-sport event samples: **NOT TESTED**.
+- Completed/historical evidence: **PARTIAL** from previously bounded football and Cricsheet work only; no new sample.
+- Sport-specific fields and identity/timestamp checks: **PARTIAL — schema documentation only; no live payload validation**.
+- Independent result verification: **PARTIAL** from the previously recorded bounded football cross-check; no new result sample.
+- Actual bookmaker/event/market/selection identifiers and observed price timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; broader OctaNet use still requires written scope confirmation.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only and never sporting evidence or model features.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
