@@ -658,3 +658,30 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+## ParlayAPI public access recheck — 2 December 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-HEALTH-2026-12-02 | Public no-key `GET /v1/meta/source-quality` | **PARTIAL — aggregator health metadata** | Retrieved 2 Dec; generated 2026-12-01T19:11:54.266Z for a 10-minute window. 46 total, 40 returned, 32 archive, 0 latest-state, 14 pulse-only; reachability 42 OK / 2 degraded / 2 breach; price-write 31 OK / 1 degraded / 0 breach / 0 stale / 14 missing. Compared with 1 Dec generated 2026-12-01T05:39:12.470Z: archive 31→32; price-write OK remains 31, degraded 0→1, missing remains 14; reachability 43/1/1→42/2/2. The 40 returned count remains inconsistent with 32 archive + 14 pulse-only. No target-event linkage or complete market tuple. |
+| PUB-PARLAY-SIXSPORT-CATALOGUE-2026-12-02 | Public no-key `GET /v1/sports` | **PASS — snapshot only / PARTIAL for global coverage** | Retrieved during the 2 Dec review; active examples remain visible in soccer, tennis, basketball, golf, cricket and Rugby League. This is not an exhaustive country/competition export and no global pagination sequence was executed. Rugby Union/Sevens completeness remains unestablished. |
+| PUB-PARLAY-BOOKMAKER-REGISTRY-2026-12-02 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry only** | Latest accessible registry remains configuration/source metadata, not a target-event offer. Betway Mozambique is listed active but explicitly `data_status=no_data`. No bookmaker offer has been reconciled to an OctaNet event. |
+| PUB-PARLAY-EVENTS-SIXSPORT-2026-12-02 | Documented `GET /v1/sports/{key}/events`; representative six-sport samples | **NOT TESTED** | No authorised API key/account was available. No request was made; no upcoming event payload, sport-specific field validation or event identity/timestamp check is claimed. |
+| PUB-PARLAY-MARKET-TUPLE-SIXSPORT-2026-12-02 | Actual bookmaker/event/market/selection offer and timestamp | **NOT TESTED** | No event payload or event-level bookmaker offer was obtained. No bookmaker ID, event ID, market ID, selection ID, observed price or price timestamp is claimed. |
+| PUB-PARLAY-DOCS-ACCESS-RIGHTS-2026-12-02 | Current official pricing, endpoint and widget documentation | **PARTIAL — documentation only** | Public free-tier and zero-credit catalogue statements do not prove account entitlement. Full odds are metered and were not requested. Narrow widget terms do not establish broader OctaNet display, redistribution, sublicensing or derived-product rights. No OctaNet-specific rights approval. |
+
+### Interpretation
+
+The latest source-health response shows 32 archive sources and 31 price-write OK, one degraded and 14 missing. This is a small change from the prior 1 Dec observation, not evidence of improved event coverage. The source inventory discrepancy (40 returned versus 46 archive + pulse-only classifications) remains unresolved. Source health is not event-level bookmaker availability.
+
+The active-key catalogue establishes public examples across six broad categories only. No exhaustive pagination, authorised event sample, target-event market, complete bookmaker/event/market/selection tuple, live identity/timestamp reconciliation or new independent sporting-result sample was obtained.
+
+Updated disposition: catalogue **PASS — snapshot only**; global/country/competition completeness **PARTIAL**; pagination **NOT TESTED**; package/account entitlement **BLOCKED**; upcoming six-sport events **NOT TESTED**; historical samples **PARTIAL** from bounded prior work; sport-specific fields and identity/timestamps **PARTIAL — schema only**; independent results **PARTIAL** from prior bounded football check; actual event-market availability and market tuple **NOT TESTED**; rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/docs
