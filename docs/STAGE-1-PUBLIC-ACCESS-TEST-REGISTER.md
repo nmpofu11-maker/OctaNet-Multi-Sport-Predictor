@@ -685,3 +685,16 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+
+## Public access and CI recheck — 3 December 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-HEALTH-2026-12-03 | Public no-key `GET /v1/meta/source-quality` | **PARTIAL — aggregator health only** | 05:50:06.554Z response: 46 total, 40 returned, 32 archive, 14 pulse-only, 0 latest-state; reachability 42 OK / 3 degraded / 1 breach; price-write 31 OK / 0 degraded / 1 breach / 14 missing. Earlier 05:10:33.250Z response: reachability 42/2/2; price-write 28/3/1/14; archive/pulse unchanged. Short-window classifications vary. Returned 40 remains inconsistent with 32 + 14 = 46. No event linkage. |
+| PUB-PARLAY-CATALOGUE-2026-12-03 | Public no-key `GET /v1/sports` | **PASS — snapshot only / PARTIAL for global coverage** | Current response includes examples across soccer, tennis, basketball, golf, cricket and NRL Rugby League. No exhaustive country/competition export or global pagination sequence; Rugby Union/Sevens not established. |
+| PUB-PARLAY-BOOKMAKERS-2026-12-03 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry only** | Registry is configuration metadata, not a target-event offer. Betway Mozambique explicitly reports `data_status=no_data`. |
+| PUB-PARLAY-EVENTS-MARKETS-2026-12-03 | Authenticated event catalogue and event-level bookmaker offer | **BLOCKED / NOT TESTED** | No authorised account/API key; no event request or metered odds request. No upcoming sample, bookmaker/event/market/selection tuple or observed price timestamp. |
+| CI-PR11-RUN-130-2026-12-03 | GitHub Actions on PR #11 merge ref `15e022cbda3902cecea780f19bbc4aadabc3a852` (head `7c42ceed34b7bed42a45c26f41cea527b894092b`) | **FAIL — software security gate** | `npm audit --omit=dev --audit-level=high` failed on critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`. Unit tests, TypeScript and production build were skipped. No remediation performed in this evidence update. |
+
+No account entitlement, global pagination, live sport-specific field validation, identity/timestamp reconciliation, new independent result verification or data-rights approval was obtained. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
