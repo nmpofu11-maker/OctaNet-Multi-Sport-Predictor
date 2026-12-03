@@ -1152,3 +1152,14 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/docs
+
+
+## Verification update — 3 December 2026
+
+A fresh public no-key source-health retrieval at 2026-12-03T05:50:06.554Z (10-minute window) reports 46 total sources, 40 returned, 32 archive, 14 pulse-only and 0 latest-state. Reachability is 42 OK / 3 degraded / 1 breach. Price-write classifications are 31 OK / 0 degraded / 1 breach / 0 stale / 14 missing. An earlier retrieval at 05:10:33.250Z reported reachability 42/2/2 and price-write 28/3/1/14, with the same 32 archive and 14 pulse-only. This shows short-window classification variation; it does not establish event-level bookmaker availability. The 40 returned count remains inconsistent with 32 archive + 14 pulse-only = 46.
+
+The public sports catalogue still returns active examples in all six target categories; the bookmaker registry remains configuration metadata and Betway Mozambique is explicitly `data_status=no_data`. No authorised account/key was available; no event endpoint or metered odds request was made. No new event payload, independent result sample, or bookmaker/event/market/selection tuple was captured.
+
+CI correction: GitHub Actions run #130 (PR #11 merge ref `15e022cbda3902cecea780f19bbc4aadabc3a852`, incorporating head `7c42ceed34b7bed42a45c26f41cea527b894092b`) **FAILED** at `npm audit --omit=dev --audit-level=high`. The audit reported critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`; unit tests, TypeScript and build steps were skipped. This is a software/security validation failure, not a coverage result. No remediation was attempted in this evidence-only update.
+
+Disposition remains: public six-category catalogue **PASS — snapshot only**; global/country/competition completeness **PARTIAL**; pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport samples **NOT TESTED**; actual bookmaker-market availability and full market identifiers **NOT TESTED**; verified sporting evidence and prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
