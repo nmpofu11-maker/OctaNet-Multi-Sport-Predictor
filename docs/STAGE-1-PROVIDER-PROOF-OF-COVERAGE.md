@@ -816,3 +816,14 @@ Disposition: catalogue **PASS — snapshot only**; worldwide completeness and co
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
 
 References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://api.parlay-api.com/docs
+
+
+## Provider verification update — 3 December 2026
+
+Public no-key source-health observations retrieved today: at 05:50:06.554Z, 46 total / 40 returned / 32 archive / 14 pulse-only / 0 latest-state; reachability 42 OK / 3 degraded / 1 breach; price-write 31 OK / 0 degraded / 1 breach / 14 missing. An earlier 05:10:33.250Z observation showed reachability 42/2/2 and price-write 28/3/1/14, with archive/pulse counts unchanged. These are aggregator health classifications only. The returned-source arithmetic discrepancy (40 versus 32 + 14 = 46) persists. No target-event linkage or actual offer is established.
+
+The six-category public catalogue remains an active-key snapshot, not global coverage proof. The bookmaker registry remains configuration metadata; Betway Mozambique is explicitly no-data. No authorised account/API key was available, and no event endpoint or metered odds request was made. No live event sample, sport-field validation, canonical identity/time reconciliation, independent result sample or full bookmaker/event/market/selection tuple was obtained.
+
+CI evidence correction: PR #11 run #130 failed its production dependency audit on the PR merge ref. Reported findings were critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`. Unit tests, TypeScript and build were skipped after the audit failure. No code remediation was made.
+
+Provider account entitlement **BLOCKED**; global pagination **NOT TESTED**; worldwide country/competition coverage **PARTIAL**; upcoming six-sport events **NOT TESTED**; actual event-market availability **NOT TESTED**; rights **PARTIAL / NOT APPROVED**; prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
