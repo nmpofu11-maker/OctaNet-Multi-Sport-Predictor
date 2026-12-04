@@ -698,3 +698,15 @@ References:
 | CI-PR11-RUN-130-2026-12-03 | GitHub Actions on PR #11 merge ref `15e022cbda3902cecea780f19bbc4aadabc3a852` (head `7c42ceed34b7bed42a45c26f41cea527b894092b`) | **FAIL — software security gate** | `npm audit --omit=dev --audit-level=high` failed on critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`. Unit tests, TypeScript and production build were skipped. No remediation performed in this evidence update. |
 
 No account entitlement, global pagination, live sport-specific field validation, identity/timestamp reconciliation, new independent result verification or data-rights approval was obtained. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
+
+
+## Public access recheck — 4 December 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-HEALTH-2026-12-04 | Public no-key `GET /v1/meta/source-quality` | **PARTIAL — aggregator health; material regression** | Response generated 2026-12-04T03:18:46.992Z, 10-minute window: 46 total, 40 returned, 0 archive, 46 pulse-only, 0 latest-state; reachability 43 OK / 1 degraded / 2 breach; price-write 0 OK / 46 missing. The 40 returned count does not reconcile with 0 + 46. This is not event-level bookmaker evidence. |
+| PUB-PARLAY-CATALOGUE-2026-12-04 | Public no-key `GET /v1/sports` | **PASS — snapshot only / PARTIAL for global coverage** | Active examples visible across soccer, tennis, basketball, golf, cricket and Rugby League. No exhaustive pagination or worldwide country/competition export. |
+| PUB-PARLAY-BOOKMAKERS-2026-12-04 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry only** | Registry remains configuration metadata. Betway Mozambique and Bookmaker.eu explicitly have `data_status=no_data`. No target-event offer reconciled. |
+| PUB-PARLAY-EVENTS-MARKETS-2026-12-04 | Authenticated six-sport event samples and actual bookmaker offer | **BLOCKED / NOT TESTED** | No authorised account/API key; no event request or metered odds request. No event identity/time validation or bookmaker/event/market/selection tuple. |
+
+No package/account entitlement, exhaustive pagination, live sport-specific fields, identity/timestamp reconciliation, new independent result verification or broader data-rights approval was obtained. Odds remain market context only, never sporting evidence or model features.
