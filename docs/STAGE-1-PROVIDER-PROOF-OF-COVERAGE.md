@@ -827,3 +827,12 @@ The six-category public catalogue remains an active-key snapshot, not global cov
 CI evidence correction: PR #11 run #130 failed its production dependency audit on the PR merge ref. Reported findings were critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`. Unit tests, TypeScript and build were skipped after the audit failure. No code remediation was made.
 
 Provider account entitlement **BLOCKED**; global pagination **NOT TESTED**; worldwide country/competition coverage **PARTIAL**; upcoming six-sport events **NOT TESTED**; actual event-market availability **NOT TESTED**; rights **PARTIAL / NOT APPROVED**; prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
+
+
+## Provider public recheck — 4 December 2026
+
+ParlayAPI public no-key source-health response generated **2026-12-04T03:18:46.992Z** (10-minute window): 46 total / 40 returned / 0 archive / 46 pulse-only / 0 latest-state; reachability 43 OK / 1 degraded / 2 breach; price-write 0 OK / 46 missing. This is a material reversal from the 3 Dec archive-backed price-write observation. The returned count (40) does not reconcile with 0 archive + 46 pulse-only; discrepancy retained. This is aggregator health only, not event-level bookmaker availability.
+
+The public active-key catalogue still has examples in all six broad sports, but no exhaustive global pagination or country/competition completeness test. Betway Mozambique and Bookmaker.eu are configured registry entries marked `data_status=no_data`. No authorised account/API key was available; no event endpoint or metered odds request was made. No upcoming event payload, live field/identity/timestamp validation, independent result sample or bookmaker/event/market/selection tuple was obtained. Account entitlement BLOCKED; upcoming samples NOT TESTED; actual market availability NOT TESTED; rights PARTIAL / NOT APPROVED; prediction eligibility BLOCKED. Odds remain market context only.
+
+Source: https://parlay-api.com/v1/meta/source-quality
