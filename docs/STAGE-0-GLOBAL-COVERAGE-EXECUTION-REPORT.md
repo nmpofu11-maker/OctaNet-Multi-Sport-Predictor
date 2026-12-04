@@ -1163,3 +1163,12 @@ The public sports catalogue still returns active examples in all six target cate
 CI correction: GitHub Actions run #130 (PR #11 merge ref `15e022cbda3902cecea780f19bbc4aadabc3a852`, incorporating head `7c42ceed34b7bed42a45c26f41cea527b894092b`) **FAILED** at `npm audit --omit=dev --audit-level=high`. The audit reported critical `websocket-driver <=0.8.0` and high `ws 8.0.0–8.22.2`; unit tests, TypeScript and build steps were skipped. This is a software/security validation failure, not a coverage result. No remediation was attempted in this evidence-only update.
 
 Disposition remains: public six-category catalogue **PASS — snapshot only**; global/country/competition completeness **PARTIAL**; pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport samples **NOT TESTED**; actual bookmaker-market availability and full market identifiers **NOT TESTED**; verified sporting evidence and prediction eligibility **BLOCKED**. Odds remain market context only, never sporting evidence or model features.
+
+
+## GitHub Actions recheck — 4 December 2026
+
+GitHub Actions PR #11 Quality Checks run **#132** completed with conclusion **FAILURE** on 4 December 2026. The workflow checked out the PR merge ref `03a802d96c2ba7f442d1464c26cedb87bef9f173`, which merges PR head `bb626a6bb9d86f6f81958449bb2bc40de9411970` into base commit `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`. Dependency installation and the patched gRPC lock verification passed. The production dependency audit `npm audit --omit=dev --audit-level=high` failed with two production dependency findings: critical `websocket-driver <=0.8.1` (six listed denial-of-service/memory-exhaustion advisories) and high `ws 8.0.0–8.22.2` (memory-exhaustion denial of service). Unit tests, TypeScript and production build were skipped after the audit failure. No dependency remediation was performed. This is software/security validation evidence only; it does not change event or bookmaker coverage status.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47051101762
+
+Current PR state at this review: open, draft, unmerged. PR head: `bb626a6bb9d86f6f81958449bb2bc40de9411970`. No new provider account entitlement, six-sport upcoming-event sample, exhaustive catalogue pagination, target-event bookmaker offer, complete bookmaker/event/market/selection tuple, independent result sample or new data-rights approval was obtained in this review. Existing Stage 0 and Stage 1 coverage dispositions therefore remain unchanged.
