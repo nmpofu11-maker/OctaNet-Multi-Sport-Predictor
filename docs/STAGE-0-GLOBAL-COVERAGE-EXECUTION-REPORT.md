@@ -1172,3 +1172,14 @@ GitHub Actions PR #11 Quality Checks run **#132** completed with conclusion **FA
 Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47051101762
 
 Current PR state at this review: open, draft, unmerged. PR head: `bb626a6bb9d86f6f81958449bb2bc40de9411970`. No new provider account entitlement, six-sport upcoming-event sample, exhaustive catalogue pagination, target-event bookmaker offer, complete bookmaker/event/market/selection tuple, independent result sample or new data-rights approval was obtained in this review. Existing Stage 0 and Stage 1 coverage dispositions therefore remain unchanged.
+
+
+## Public provider recheck — 4 December 2026
+
+Fresh public no-key ParlayAPI observations were retrieved on 4 Dec. The source-health response was generated at **2026-12-04T03:18:46.992Z** for a 10-minute window: 46 total sources, 40 returned, **0 archive**, 46 pulse-only, 0 latest-state; reachability **43 OK / 1 degraded / 2 breach / 0 stale / 0 missing**; price-write **0 OK / 0 degraded / 0 breach / 0 stale / 46 missing**. The 40 returned count remains inconsistent with 0 archive + 46 pulse-only. This is a material reversal from the 3 Dec archived price-write visibility, but remains aggregator-level source-health metadata and does not prove that every bookmaker has no markets or identify any target event.
+
+The public sports catalogue retrieved on 4 Dec still contains active examples across soccer, tennis, basketball, golf, cricket and Rugby League. This is a catalogue snapshot, not worldwide completeness or exhaustive pagination. The public bookmaker registry remains configuration metadata; Betway Mozambique and Bookmaker.eu explicitly report `data_status=no_data`. No event-level bookmaker offer is established.
+
+No authorised account/API key was available. No event endpoint or metered odds request was made. No upcoming six-sport payload, live sport-specific field validation, event identity/time reconciliation, independent result sample or complete bookmaker/event/market/selection tuple was obtained. Package/account entitlement remains BLOCKED; global pagination NOT TESTED; country/competition completeness PARTIAL; upcoming samples NOT TESTED; actual bookmaker-market availability NOT TESTED; data rights PARTIAL / NOT APPROVED; verified sporting evidence and prediction eligibility BLOCKED. Odds remain market context only, never sporting evidence or model features.
+
+Sources: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers
