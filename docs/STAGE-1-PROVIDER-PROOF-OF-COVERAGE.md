@@ -836,3 +836,43 @@ ParlayAPI public no-key source-health response generated **2026-12-04T03:18:46.9
 The public active-key catalogue still has examples in all six broad sports, but no exhaustive global pagination or country/competition completeness test. Betway Mozambique and Bookmaker.eu are configured registry entries marked `data_status=no_data`. No authorised account/API key was available; no event endpoint or metered odds request was made. No upcoming event payload, live field/identity/timestamp validation, independent result sample or bookmaker/event/market/selection tuple was obtained. Account entitlement BLOCKED; upcoming samples NOT TESTED; actual market availability NOT TESTED; rights PARTIAL / NOT APPROVED; prediction eligibility BLOCKED. Odds remain market context only.
 
 Source: https://parlay-api.com/v1/meta/source-quality
+
+
+## Verification update — 5 December 2026
+
+### Fresh public ParlayAPI source-health observation
+
+The public no-key `GET /v1/meta/source-quality` endpoint was retrieved on 5 Dec. The response reports `generated_at_ms=1796443671286`, equivalent to **2026-12-05T04:07:51.286Z**, for a 10-minute window. It reports 46 total sources, 40 returned, 32 archive, 0 latest-state, 14 pulse-only; reachability **42 OK / 3 degraded / 1 breach / 0 stale / 0 missing**; price-write **30 OK / 1 degraded / 1 breach / 0 stale / 14 missing**.
+
+Compared with the latest recorded 4 Dec observation (0 archive, 46 pulse-only; price-write 0 OK / 46 missing), archive-backed visibility has recovered to 32 archive sources and 30 price-write OK classifications. This is a material improvement in the aggregator's reported archive/price-write state for this window, but one source is degraded, one is in breach and 14 remain missing. The 40 returned-source count still does not reconcile with 32 archive + 14 pulse-only = 46. Preserve the discrepancy. This metadata does not identify an OctaNet event or provide a bookmaker/event/market/selection tuple and observed price timestamp; it is not proof of event-level market availability.
+
+The current public no-key sports catalogue still exposes examples across soccer, tennis, basketball, golf, cricket and Rugby League. It remains a catalogue snapshot, not an exhaustive worldwide country/competition export or pagination test. The public bookmaker registry remains configuration metadata; Betway Mozambique is explicitly `data_status=no_data`. No authenticated event request or metered odds request was made.
+
+### GitHub Actions recheck — latest PR run
+
+GitHub Actions Quality Checks run **47280716534** on PR #11's current merge ref completed with conclusion **FAILURE**. The job installed dependencies and passed the patched `@grpc/grpc-js` lock verification. The production dependency audit `npm audit --omit=dev --audit-level=high` failed on:
+- Critical `websocket-driver <=0.8.1`, with six listed denial-of-service/memory-exhaustion advisories.
+- High `ws 8.0.0–8.22.2`, with an unbounded automatic-pong memory-exhaustion advisory.
+
+The workflow skipped unit tests, TypeScript and production build after the audit failure. No dependency remediation was performed. This is a software/security validation failure, not a sports-coverage result.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47280716534
+
+### Updated disposition
+
+- Public six-category catalogue: **PASS — snapshot only**; worldwide completeness **PARTIAL**.
+- Country/competition coverage: **PARTIAL**; no exhaustive global export.
+- Global sports/event pagination: **NOT TESTED**.
+- Public bookmaker registry: **PARTIAL — configuration metadata only**; no event-level offer.
+- Aggregator source health: **PARTIAL — material recovery to 32 archive / 30 price-write OK, 1 degraded, 1 breach and 14 missing**; no target-event linkage.
+- Package/account entitlement: **BLOCKED**; no authorised account proof.
+- Upcoming six-sport event samples: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL** from bounded earlier football and Cricsheet audits; no new sample.
+- Sport-specific fields and identity/timestamp checks: **PARTIAL — schema documentation only; no live six-sport payload validation**.
+- Independent result verification: **PARTIAL** from the earlier bounded football cross-check; no new independent result sample.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Bookmaker/event/market/selection identifiers and observed price timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no OctaNet-specific broader-use approval.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
