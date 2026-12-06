@@ -1223,3 +1223,12 @@ Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/run
 - Verified sporting evidence and prediction eligibility: **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
+
+
+## GitHub Actions recheck — latest run for current PR head (6 December review)
+
+The branch head remains `5b595f45c5a5566986de5b08955e5766342c05e5` (last documentation commit: 5 Dec). GitHub Actions run **#136**, ID **47488760786**, is the latest pull_request workflow associated with that head and completed with **FAILURE**. Its job checked out merge ref `87c721de84d687994bb4a9b95bcde02369ed0180` (PR head merged with base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`). Dependency installation and the pinned `@grpc/grpc-js` lock check passed. The production audit `npm audit --omit=dev --audit-level=high` failed with 2 production vulnerabilities: critical `websocket-driver <=0.8.2` (eight advisories listed in the job log) and high `ws 8.0.0–8.22.2` (unbounded automatic-pong memory-exhaustion advisory). Unit tests, TypeScript and production build were skipped. No dependency remediation was attempted.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47488760786
+
+This newer run confirms the same blocking production-dependency issue; its log refines the affected `websocket-driver` range to `<=0.8.2`. It is software/security validation only and provides no additional sports-coverage or bookmaker-market evidence. PR #11 remains open, draft and unmerged. The global catalogue, account entitlement, upcoming-event, event-to-bookmaker-market, independent-result and rights dispositions remain as recorded above; no new provider or bookmaker sample was obtained.
