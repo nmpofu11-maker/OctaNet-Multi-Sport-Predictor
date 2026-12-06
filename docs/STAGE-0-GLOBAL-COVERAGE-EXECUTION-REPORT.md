@@ -1232,3 +1232,14 @@ The branch head remains `5b595f45c5a5566986de5b08955e5766342c05e5` (last documen
 Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47488760786
 
 This newer run confirms the same blocking production-dependency issue; its log refines the affected `websocket-driver` range to `<=0.8.2`. It is software/security validation only and provides no additional sports-coverage or bookmaker-market evidence. PR #11 remains open, draft and unmerged. The global catalogue, account entitlement, upcoming-event, event-to-bookmaker-market, independent-result and rights dispositions remain as recorded above; no new provider or bookmaker sample was obtained.
+
+
+## Public ParlayAPI recheck — latest accessible observation on 6 December review
+
+A fresh public unauthenticated `GET /v1/meta/source-quality` response was retrieved during this review. Its `generated_at_ms=1796451829910` corresponds to **2026-12-05T06:23:49.910Z**, with a 10-minute window. It reports 46 total sources, 40 returned, 32 archive, 0 latest-state and 14 pulse-only. Reachability is **42 OK / 3 degraded / 1 breach / 0 stale / 0 missing**. Price-write classifications are **30 OK / 2 degraded / 0 breach / 0 stale / 14 missing**.
+
+Compared with the prior recorded 5 Dec observation (30 price-write OK / 1 degraded / 1 breach / 14 missing), one source moved from breach to degraded; two degraded classifications now remain and 14 are still missing. Archive count remains 32. The source inventory arithmetic discrepancy remains: 40 returned versus 32 archive + 14 pulse-only = 46. Preserve it pending provider explanation. This remains aggregator-level health only; it provides no target-event linkage or complete bookmaker/event/market/selection identifiers and observed price timestamp.
+
+The current public catalogue still exposes examples across soccer, tennis, basketball, golf, cricket and Rugby League, but is not an exhaustive worldwide country/competition export or pagination test. The public bookmaker registry still identifies Betway Mozambique as active with `data_status=no_data`. No authenticated event call or metered odds request was made. No new event samples, independent result evidence, account entitlement or data-rights approval was obtained. All Stage 0/Stage 1 event and market proof dispositions remain unchanged.
+
+Source observations: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers
