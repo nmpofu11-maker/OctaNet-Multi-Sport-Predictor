@@ -1243,3 +1243,12 @@ Compared with the prior recorded 5 Dec observation (30 price-write OK / 1 degrad
 The current public catalogue still exposes examples across soccer, tennis, basketball, golf, cricket and Rugby League, but is not an exhaustive worldwide country/competition export or pagination test. The public bookmaker registry still identifies Betway Mozambique as active with `data_status=no_data`. No authenticated event call or metered odds request was made. No new event samples, independent result evidence, account entitlement or data-rights approval was obtained. All Stage 0/Stage 1 event and market proof dispositions remain unchanged.
 
 Source observations: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers
+
+
+## GitHub Actions recheck — 7 December 2026
+
+GitHub Actions Quality Checks run **#138**, run ID **47619892055**, completed with **FAILURE** on the current PR head `907a65f85f851f2316a523ff659060e4c72ee78a`. The workflow checked out merge ref `a857b40f4be2a42a5ea831c18a3913993674c302` (PR head merged with base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`). Dependency installation and the pinned `@grpc/grpc-js` lock verification passed. The production dependency audit `npm audit --omit=dev --audit-level=high` failed on two production dependency findings: critical `websocket-driver <=0.8.2` (eight listed denial-of-service/memory-exhaustion advisories) and high `ws 8.0.0–8.22.2` (unbounded automatic-pong memory-exhaustion advisory). Unit tests, TypeScript and production build were skipped. No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/47619892055
+
+This is a software/security validation failure only; it provides no additional event, bookmaker-market or data-rights evidence. PR #11 remains open, draft and unmerged. No new authenticated provider entitlement, six-sport upcoming-event payload, exhaustive global pagination, target-event bookmaker offer, complete bookmaker/event/market/selection tuple, independent result sample or rights approval was obtained. Existing Stage 0 and Stage 1 coverage dispositions remain unchanged: catalogue snapshot PASS only; worldwide completeness PARTIAL; global pagination NOT TESTED; account entitlement BLOCKED; upcoming samples NOT TESTED; actual bookmaker-market availability NOT TESTED; verified sporting evidence and prediction eligibility BLOCKED. Odds remain market context only, never sporting evidence or model features.
