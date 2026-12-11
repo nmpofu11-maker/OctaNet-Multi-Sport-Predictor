@@ -1270,3 +1270,20 @@ GitHub Actions Quality Checks run **#140**, run ID **48000345015**, completed wi
 Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/48000345015
 
 This run validates the latest observed PR head as of this review and confirms the production security gate remains blocking. It is software/security validation only; it provides no new sports-coverage or bookmaker-market evidence. PR #11 remains open and draft; it is not merged. The PR still changes 10 files: the Cricsheet audit workflow/script and its follow-up/runbook, the data-collection blueprint, competition-scope and global-discovery strategy, Stage 0 report, and the two Stage 1 registers. No new provider account entitlement, exhaustive catalogue pagination, upcoming six-sport payload, target-event bookmaker offer, complete bookmaker/event/market/selection tuple, observed market timestamp, independent result sample or data-rights approval was obtained. Existing Stage 0/Stage 1 dispositions remain unchanged: public six-category catalogue PASS (snapshot only); worldwide and country/competition completeness PARTIAL; pagination NOT TESTED; account entitlement BLOCKED; upcoming samples NOT TESTED; actual bookmaker-market availability NOT TESTED; verified sporting evidence and prediction eligibility BLOCKED. Odds remain market context only, never sporting evidence or model features.
+
+
+
+## GitHub Actions recheck — current PR head, 11 December 2026
+
+GitHub Actions Quality Checks run **#141**, run ID **48246175634**, is the latest pull-request workflow returned for the current PR head **4060d68d8f6362f97733f708ee609e8ae67c2789**. It completed with **FAILURE**. GitHub checked out merge ref **08f124a0d351239babc5e01d05cdfbe664d8ef09**, which merges the current PR head into base **e9ff0e8f15ca4ea331d889a7af823b8f756e6e71**.
+
+The job log confirms:
+- `npm ci` installed 385 packages and reported 10 total vulnerabilities (7 moderate, 1 high, 2 critical).
+- The pinned `@grpc/grpc-js` 1.13.6 override/lock verification passed.
+- `npm audit --omit=dev --audit-level=high` failed with exit code 1 on critical `websocket-driver <=0.8.2` (eight listed denial-of-service/memory-exhaustion advisories) and high `ws 8.0.0–8.22.2` (unbounded automatic-pong memory-exhaustion advisory).
+- Unit tests, TypeScript and production build were skipped because the dependency audit failed.
+- No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/48246175634
+
+This is software/security validation only; it supplies no sports-coverage or bookmaker-market evidence. The current PR remains open, draft and unmerged. The PR still changes the same 10 files. The Stage 1 provider and public-access registers were inspected on the current branch and contain no newer authenticated provider entitlement, exhaustive global catalogue pagination, upcoming six-sport event sample, target-event bookmaker offer, complete bookmaker/event/market/selection identifier tuple, observed market timestamp, independent result sample or new rights approval. Their existing coverage dispositions therefore remain unchanged: public catalogue PASS (snapshot only); worldwide and country/competition completeness PARTIAL; pagination NOT TESTED; account entitlements BLOCKED; upcoming samples NOT TESTED; actual bookmaker-market availability NOT TESTED; verified sporting evidence and prediction eligibility BLOCKED. The last recorded ParlayAPI health observation remains the 5 December 2026 public observation documented above; it is not a fresh 11 December measurement. Odds remain market context only, never sporting evidence or model features.
