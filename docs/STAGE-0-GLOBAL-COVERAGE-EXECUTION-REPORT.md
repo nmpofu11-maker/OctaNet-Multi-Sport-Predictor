@@ -1287,3 +1287,27 @@ The job log confirms:
 Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/48246175634
 
 This is software/security validation only; it supplies no sports-coverage or bookmaker-market evidence. The current PR remains open, draft and unmerged. The PR still changes the same 10 files. The Stage 1 provider and public-access registers were inspected on the current branch and contain no newer authenticated provider entitlement, exhaustive global catalogue pagination, upcoming six-sport event sample, target-event bookmaker offer, complete bookmaker/event/market/selection identifier tuple, observed market timestamp, independent result sample or new rights approval. Their existing coverage dispositions therefore remain unchanged: public catalogue PASS (snapshot only); worldwide and country/competition completeness PARTIAL; pagination NOT TESTED; account entitlements BLOCKED; upcoming samples NOT TESTED; actual bookmaker-market availability NOT TESTED; verified sporting evidence and prediction eligibility BLOCKED. The last recorded ParlayAPI health observation remains the 5 December 2026 public observation documented above; it is not a fresh 11 December measurement. Odds remain market context only, never sporting evidence or model features.
+
+
+
+## GitHub Actions recheck — current PR head, 12 December 2026
+
+GitHub Actions Quality Checks run **#142**, run ID **48726523747**, completed with **FAILURE** on PR head **67eb07acc67a1facb3ad065182582a83161ef4c0** (the current branch HEAD at this review). The run was triggered by the 11 December documentation commit and is the latest completed pull-request workflow returned by GitHub.
+
+The workflow job "Test, typecheck, and production build" completed with failure. Step summaries show:
+- Set up job, checkout, Node.js setup and dependency installation: **success**.
+- Pinned gRPC lock verification: **success**.
+- Production dependency audit: **failure**.
+- Unit tests, TypeScript check and production build: **skipped**.
+
+The available job-step summary does not expose the full audit log in this review, so this entry does not independently restate dependency names, advisory counts or the precise audit exit text. The failure is confirmed; the exact current vulnerability detail should be taken from the run's job log, not inferred from prior runs.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/48726523747
+
+This is software/security validation only. It provides no sports-coverage or bookmaker-market evidence. PR #11 remains open, draft and unmerged. Its head is **67eb07acc67a1facb3ad065182582a83161ef4c0**, with 115 commits and 10 changed files. The current ten-file scope remains the Cricsheet audit workflow/script and supporting documents, the six-sport blueprint, competition scope, global discovery strategy, Stage 0 report and two Stage 1 registers.
+
+The Stage 1 provider and public-access registers were re-read at this head. They remain documentation-based screening and public documentation/catalogue checks; no authenticated provider payloads or account entitlements are verified. No new exhaustive global pagination, country/competition export, upcoming six-sport event samples, target-event bookmaker offer, complete bookmaker/event/market/selection identifier tuple, observed market timestamp, new independent result sample or rights approval is recorded. The last ParlayAPI source-health observation in the report remains generated on 5 December 2026; it is not a fresh 12 December measurement.
+
+Current dispositions remain: public six-category catalogue **PASS — snapshot only**; worldwide and country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; package/account entitlement **BLOCKED**; upcoming samples **NOT TESTED**; completed/historical samples **PARTIAL — bounded prior audits only**; sport-specific live field and identity/timestamp validation **PARTIAL — documentation/limited historical checks, no live six-sport payload validation**; independent result verification **PARTIAL — bounded prior checks only**; actual bookmaker-market availability **NOT TESTED**; complete bookmaker/event/market/selection identifiers and market timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
