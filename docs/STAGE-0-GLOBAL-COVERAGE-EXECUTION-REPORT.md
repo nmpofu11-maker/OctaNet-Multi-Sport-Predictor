@@ -1335,3 +1335,27 @@ The Stage 1 provider and public-access registers were re-read. They remain docum
 Current dispositions remain: public six-category catalogue **PASS — snapshot only**; worldwide and country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; package/account entitlement **BLOCKED**; upcoming samples **NOT TESTED**; completed/historical samples **PARTIAL — bounded prior audits only**; sport-specific live fields and identity/timestamp validation **PARTIAL — documentation and limited historical checks, no live six-sport payload validation**; independent result verification **PARTIAL — bounded prior checks only**; actual bookmaker-market availability **NOT TESTED**; complete bookmaker/event/market/selection identifiers and market timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
+
+
+## GitHub Actions recheck — current PR head, 14 December 2026
+
+GitHub Actions Quality Checks run **#144**, run ID **49076543019**, completed with **FAILURE** for PR #11 head **e51a15225e6d9731846ad4f86ffef1628f971809**. GitHub checked out merge commit **463063a5ecf2e1b33e1f7fa82bffbf84f965a64b**, merging that head with base **e9ff0e8f15ca4ea331d889a7af823b8f756e6e71**.
+
+The actual workflow job log confirms:
+- Dependency installation succeeded: 385 packages added; npm reported 10 total vulnerabilities (7 moderate, 1 high, 2 critical).
+- The pinned `@grpc/grpc-js` 1.13.6 override/lock verification passed.
+- `npm audit --omit=dev --audit-level=high` failed with exit code 1.
+- Critical `websocket-driver <=0.8.2` was reported with eight listed denial-of-service/memory-exhaustion advisories.
+- High `ws 8.0.0–8.22.2` was reported with an unbounded automatic-pong memory-exhaustion advisory.
+- Unit tests, TypeScript check and production build were skipped after the audit failure.
+- No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/49076543019
+
+This is software/security validation only; it provides no event-coverage or bookmaker-market evidence. PR #11 remains open, draft and unmerged. Current PR head is **e51a15225e6d9731846ad4f86ffef1628f971809**, with 117 commits and 10 changed files. The ten-file scope is unchanged.
+
+The Stage 1 provider and public-access registers were re-read at this head. They still record documentation and public-catalogue screening, not authenticated account entitlement or live six-sport payload proof. No exhaustive global pagination, complete country/competition export, upcoming six-sport samples, target-event bookmaker offer, complete bookmaker/event/market/selection tuple, observed market timestamp, new independent result sample or new data-rights approval is recorded. The latest ParlayAPI source-health observation in these registers remains dated 5 December 2026; it is not a fresh 14 December observation.
+
+Current dispositions remain: public six-category catalogue **PASS — snapshot only**; worldwide and country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; package/account entitlement **BLOCKED**; upcoming samples **NOT TESTED**; completed/historical samples **PARTIAL — bounded prior audits only**; sport-specific live fields and identity/timestamp validation **PARTIAL — documentation and limited historical checks, no live six-sport payload validation**; independent result verification **PARTIAL — bounded prior checks only**; actual bookmaker-market availability **NOT TESTED**; complete bookmaker/event/market/selection identifiers and market timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
