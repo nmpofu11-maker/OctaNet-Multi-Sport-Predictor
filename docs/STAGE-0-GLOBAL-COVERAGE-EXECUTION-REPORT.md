@@ -1359,3 +1359,41 @@ The Stage 1 provider and public-access registers were re-read at this head. They
 Current dispositions remain: public six-category catalogue **PASS — snapshot only**; worldwide and country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; package/account entitlement **BLOCKED**; upcoming samples **NOT TESTED**; completed/historical samples **PARTIAL — bounded prior audits only**; sport-specific live fields and identity/timestamp validation **PARTIAL — documentation and limited historical checks, no live six-sport payload validation**; independent result verification **PARTIAL — bounded prior checks only**; actual bookmaker-market availability **NOT TESTED**; complete bookmaker/event/market/selection identifiers and market timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
+
+
+## GitHub Actions recheck — current PR head, 15 December 2026
+
+GitHub Actions Quality Checks run **#145**, run ID **49226262203**, completed **14 December 2026 at 06:20:50Z** with conclusion **FAILURE**. It is associated with PR #11 head **d9e2a5f7ccb8d11f109946b9478fc8507c15efdf**, the current branch HEAD at this review. GitHub checked out merge commit **f66da23a335cc13a6d9507511ee23fa022f4cf05**, merging that PR head with base **e9ff0e8f15ca4ea331d889a7af823b8f756e6e71**.
+
+The actual job log confirms:
+- Node.js **24.12.0** and npm **11.6.2** were used.
+- `npm ci` installed 385 packages and reported 10 total vulnerabilities (7 moderate, 1 high, 2 critical).
+- The pinned `@grpc/grpc-js` **1.13.6** override/lock verification passed.
+- `npm audit --omit=dev --audit-level=high` failed with exit code 1.
+- Critical `websocket-driver <=0.8.2` was reported with eight listed advisories: GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr, GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh, GHSA-j7r2-xppq-m353, GHSA-mxfr-rg9v-vp3c and GHSA-pgmr-8h6h-x8vv.
+- High `ws 8.0.0–8.22.2` was reported with GHSA-37g9-w4hg-h9qr (memory exhaustion via unbounded automatic pong responses).
+- Unit tests, TypeScript check and production build were skipped after the production dependency audit failed.
+- No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/49226262203
+
+This is software/security validation only; it supplies no sports-coverage or bookmaker-market evidence. The run is the latest completed pull-request workflow returned for the current head. PR #11 remains **open, draft and unmerged**. GitHub currently reports the PR as mergeable; the branch comparison is **118 commits ahead and 1 behind main**, with the same **10 changed files**. The latest PR head is d9e2a5f7ccb8d11f109946b9478fc8507c15efdf.
+
+The Stage 1 provider and public-access registers were re-read at this head. They remain provider screening and bounded public-catalogue/health observations, not authenticated account entitlement or live six-sport event-market proof. The latest ParlayAPI source-health observation recorded in the registers remains generated on **5 December 2026**; it is not a fresh 15 December measurement. The public six-sport catalogue remains a snapshot and does not prove exhaustive worldwide coverage. The registry is configuration metadata; Betway Mozambique is marked `data_status=no_data`. The returned-source arithmetic discrepancy (40 returned versus 32 archive plus 14 pulse-only = 46) remains unresolved in the last recorded observation.
+
+Updated dispositions:
+- Public six-category catalogue: **PASS — snapshot only**.
+- Worldwide completeness and country/competition coverage: **PARTIAL**; no exhaustive global export.
+- Global catalogue pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised account-level proof.
+- Upcoming six-sport event samples: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL — bounded prior Cricsheet and football work only**.
+- Sport-specific live fields and identity/timestamp validation: **PARTIAL — schema/documentation and bounded historical checks; no live six-sport payload validation**.
+- Independent result verification: **PARTIAL — bounded prior football cross-check only; no new six-sport result sample**.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and observed market timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no broader OctaNet-specific approval.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. No account credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
