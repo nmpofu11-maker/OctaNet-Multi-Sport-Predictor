@@ -1553,3 +1553,8 @@ Updated dispositions:
 - Prediction eligibility: **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
+
+
+### PR metadata correction — 19 December 2026
+
+A post-commit PR metadata refresh returned **mergeable=false** (the pre-update metadata response had returned true). The cause is not supplied by the connector and has not been established; do not label this a confirmed merge conflict. PR #11 remains open, draft and unmerged. The report-only commit **bf1b88799924b4a31a5aeab016eda5f7d84826ea** is the current head, with 123 commits and 10 changed files. No completed workflow is currently associated with this new report commit; run #149 above tested its parent head, not this documentation update.
