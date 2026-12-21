@@ -1640,3 +1640,6 @@ Current evidence dispositions:
 - Prediction eligibility: **BLOCKED**.
 
 This run is software/security validation only; it provides no event-coverage or bookmaker-market evidence. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
+### Post-update PR metadata recheck — 21 December 2026
+
+After recording run #153, GitHub returned a fresh PR #11 metadata response with **mergeable=false** (the response immediately before the report update had returned true). PR #11 remains **open, draft and unmerged**. The latest head is the report-only commit **2b750238a2c0b23e5b1cf22520ef20be1549da5b**, with **127 commits and 10 changed files**. The changing mergeability value has no supplied cause; record it as **UNRESOLVED / fluctuating**, not as a confirmed merge conflict. No completed workflow was returned for the new report commit at this recheck.
