@@ -1683,3 +1683,28 @@ Current evidence dispositions remain:
 - Prediction eligibility: **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. CI is software/security validation only and does not prove global coverage. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
+
+
+## GitHub Actions and PR recheck — 23 December 2026
+
+A fresh GitHub connector review confirms PR #11 is **OPEN, DRAFT and UNMERGED**. The PR head is **c116e9a776b56645c892e77e772840b96216b70d** on `docs/six-sport-data-collection-blueprint`; GitHub reports **129 commits** and **10 changed files**. The exact changed paths were enumerated: `.github/workflows/cricsheet-archive-audit.yml`, `docs/CRICSHEET-ARCHIVE-FOLLOW-UP.md`, `docs/CRICSHEET-LOCAL-AUDIT-RUNBOOK.md`, `docs/DATA-COLLECTION-BLUEPRINT.md`, `docs/FIRST-RELEASE-COMPETITION-SCOPE.md`, `docs/GLOBAL-BETTABLE-EVENT-DISCOVERY-STRATEGY.md`, `docs/STAGE-0-GLOBAL-COVERAGE-EXECUTION-REPORT.md`, `docs/STAGE-1-PROVIDER-PROOF-OF-COVERAGE.md`, `docs/STAGE-1-PUBLIC-ACCESS-TEST-REGISTER.md` and `scripts/cricsheet-archive-audit.py`. GitHub currently reports **mergeable=true**. No merge was performed.
+
+The latest workflow returned for the exact PR head is Quality Checks **run #156**, run ID **50988912802**, completed **22 December 2026 at 06:18 UTC**, conclusion **FAILURE**. The workflow checked out PR merge commit **8eb1aefa8a488756cd99ae49c2b89bae0c74a2ea**, merging head `c116e9a...` into base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`.
+
+The actual job steps and decoded job log confirm:
+- Node.js **24.12.0**, npm **11.6.2**; `npm ci` installed **385 packages**.
+- npm reported **12 total vulnerabilities** (8 moderate, 1 high, 3 critical).
+- The pinned **@grpc/grpc-js 1.13.6** override/lock verification passed.
+- `npm audit --omit=dev --audit-level=high` failed with exit code 1 and reported **3 production vulnerabilities** (1 high, 2 critical): Vite **8.3.0–8.3.6**, critical advisory **GHSA-p4f5-76q4-ffq7**; **websocket-driver <=0.8.2**, critical with eight advisories; and **ws 8.0.0–8.22.2**, high advisory **GHSA-37g9-w4hg-h9qr**.
+- Unit tests, TypeScript check and production build were **SKIPPED** after the audit failed.
+- No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/50988912802
+
+The two Stage 1 registers were re-read: `docs/STAGE-1-PROVIDER-PROOF-OF-COVERAGE.md` and `docs/STAGE-1-PUBLIC-ACCESS-TEST-REGISTER.md`. Their evidence remains documentation-based screening and bounded public observations. No authorised package/account entitlement, complete worldwide catalogue pagination export, live upcoming-event payload across the six sports, event-linked bookmaker offer, complete bookmaker/event/market/selection identifier tuple, market observation timestamp, independent six-sport result sample or comprehensive OctaNet data-rights approval was found. No fresh ParlayAPI account or market observation was present; the previously recorded monitoring observation remains stale and must not be represented as a current test.
+
+Evidence dispositions remain: public six-sport catalogue **PASS (snapshot only)**; worldwide completeness and country/competition coverage **PARTIAL**; global pagination **NOT TESTED**; account entitlements **BLOCKED**; upcoming six-sport samples **NOT TESTED**; completed/historical samples **PARTIAL (bounded Cricsheet structural audits and prior football work only)**; sport-specific live fields and identity/timestamp checks **PARTIAL**; independent result verification **PARTIAL (bounded prior football cross-check only)**; actual bookmaker-market availability **NOT TESTED**; complete bookmaker/event/market/selection IDs and market timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence **BLOCKED**; prediction eligibility **BLOCKED**.
+
+Cricsheet's executed audit is limited to the named historical SA20 and CSA T20 Challenge archives. It establishes parsing and specified structural checks only, not completeness of either competition, independent correctness of results, live fixtures, bookmaker markets, or product rights. The CSA `player_of_match` omissions remain a feature-specific metadata limitation; do not impute them.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. CI is software validation only and does not prove worldwide coverage. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
