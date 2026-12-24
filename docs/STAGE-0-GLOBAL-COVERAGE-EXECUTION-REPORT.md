@@ -1752,3 +1752,24 @@ Current evidence dispositions remain:
 Cricsheet's executed audit remains limited to the named historical SA20 and CSA T20 Challenge archives. It establishes parsing and specified structural checks only, not worldwide cricket completeness, independent correctness of results, live fixtures, bookmaker markets or product rights. The CSA `player_of_match` omissions remain a feature-specific metadata limitation; do not impute them.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. CI is software/security validation only and does not prove worldwide coverage. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
+
+
+## Public ParlayAPI diagnostic recheck — 24 December 2026
+
+Fresh public no-key HTTP reads were made on 24 Dec; this is a new observation, not the stale 5 Dec register entry.
+
+- `GET /v1/meta/source-quality` returned a JSON response generated at **2026-12-24T06:15:19.726Z** for a 10-minute window: **47 total sources, 40 returned, 0 archive, 47 pulse-only, 0 latest-state**; reachability **46 OK / 0 degraded / 1 breach**; price-write **0 OK / 0 degraded / 0 breach / 0 stale / 47 missing**. The returned count (40) does not reconcile with 0 archive + 47 pulse-only = 47. This is a significant deterioration from the last recorded 5 Dec observation (32 archive and 30 price-write OK, 14 missing), but remains aggregator-wide health metadata, not target-event market evidence.
+- `GET /v1/sports` returned a public catalogue snapshot with active examples in basketball (NBA/WNBA/NCAAB/EuroLeague), tennis (ATP/WTA), golf (PGA Championship), cricket (IPL/Test), rugby (NRL Rugby League) and soccer (including FIFA World Cup and domestic competition keys). This confirms category examples only. It does not prove exhaustive worldwide competition coverage, Rugby Union/Sevens coverage, or pagination completeness.
+- `GET /v1/bookmakers` was fetched, but the web extraction exposed only the initial part of the registry; no complete current registry audit or event-linked offer is claimed.
+- The no-auth NBA odds preview endpoint `/v1/try/basketball_nba/odds` returned a JSON demo wrapper. The extracted response was truncated before any complete event/bookmaker/market/selection record could be inspected; therefore this does **not** upgrade actual bookmaker-market availability from **NOT TESTED**.
+- Current ParlayAPI public documentation (updated 22 Dec) advertises a Free tier of 1,000 credits/month without a card and a no-auth preview capped at five events / 60 requests per hour. This is public plan documentation, not an OctaNet account entitlement or evidence of sustained six-sport access. The same documentation states that availability varies by sport, market and time; customer-facing/public display, redistribution and derived-product rights require separate agreement. No signup, credential, paid request or metered call was made.
+
+Updated interpretation: public catalogue remains **PASS — snapshot only**; global/country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport samples **NOT TESTED**; event-level bookmaker market tuple **NOT TESTED**; current aggregator source health **PARTIAL — adverse 24 Dec observation**; rights **PARTIAL / NOT APPROVED**. No new independent sporting-result sample was obtained. Odds remain market context only, never sporting evidence or model features.
+
+Public references:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://parlay-api.com/v1/try/basketball_nba/odds
+- https://api.parlay-api.com/getting-started
+- https://parlay-api.com/pricing
