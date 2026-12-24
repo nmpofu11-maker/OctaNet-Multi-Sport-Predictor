@@ -1708,3 +1708,47 @@ Evidence dispositions remain: public six-sport catalogue **PASS (snapshot only)*
 Cricsheet's executed audit is limited to the named historical SA20 and CSA T20 Challenge archives. It establishes parsing and specified structural checks only, not completeness of either competition, independent correctness of results, live fixtures, bookmaker markets, or product rights. The CSA `player_of_match` omissions remain a feature-specific metadata limitation; do not impute them.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. CI is software validation only and does not prove worldwide coverage. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
+
+
+## GitHub Actions and PR recheck — 24 December 2026
+
+A fresh GitHub connector review confirms PR #11 remains **OPEN, DRAFT and UNMERGED**. The current PR head at the start of this review was **1f5b2bed0562c643ae45bd5775c153749ac5e5f4** on `docs/six-sport-data-collection-blueprint`; GitHub reports **130 commits**, **10 changed files**, and **mergeable=true**. The ten changed paths were enumerated and are unchanged: the Cricsheet audit workflow, script and supporting documentation; the six-sport/global discovery documents; and the Stage 0 and two Stage 1 registers. No merge was performed.
+
+The latest workflow returned for that exact head is Quality Checks **run #157**, run ID **51265210682**, completed **23 December 2026 at 06:23 UTC**, conclusion **FAILURE**. The job checked out the PR merge ref for head `1f5b2bed...` into base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`.
+
+The actual job-step summary and decoded log confirm:
+- Node.js **24.12.0**, npm **11.6.2**; `npm ci` installed **385 packages**.
+- npm reported **13 total vulnerabilities**: 8 moderate, 2 high and 3 critical.
+- The pinned `@grpc/grpc-js 1.13.6` override/lock verification passed.
+- `npm audit --omit=dev --audit-level=high` failed with exit code 1. The production audit listed **4 vulnerabilities (2 high, 2 critical)**:
+  - **es-toolkit >=1.26.0 <1.53.1**, high, **GHSA-mc5p-3gj7-h877** (attacker-controlled template/options compiled into executable source).
+  - **Vite 8.3.0–8.3.6**, critical, **GHSA-p4f5-76q4-ffq7**.
+  - **websocket-driver <=0.8.2**, critical, with eight listed advisories: GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr, GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh, GHSA-j7r2-xppq-m353, GHSA-mxfr-rg9v-vp3c and GHSA-pgmr-8h6h-x8vv.
+  - **ws 8.0.0–8.22.2**, high, **GHSA-37g9-w4hg-h9qr**.
+- Unit tests, TypeScript check and production build were **SKIPPED** after the audit failure.
+- No dependency remediation was performed.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/51265210682
+
+The two Stage 1 registers were re-read at the branch head. They contain no new authorised package/account entitlement, exhaustive worldwide catalogue pagination, upcoming six-sport event samples, event-linked bookmaker offer, complete bookmaker/event/market/selection identifier tuple, market observation timestamp, new independent six-sport result sample or comprehensive OctaNet data-rights approval. The latest ParlayAPI source-health observation recorded in the registers remains **5 December 2026**; it is stale and is not a fresh 24 December check. The public six-category catalogue remains a snapshot rather than exhaustive worldwide country/competition proof. The public bookmaker registry remains configuration metadata; Betway Mozambique is recorded as `data_status=no_data`. The 40-returned versus 32 archive plus 14 pulse-only discrepancy remains unresolved.
+
+A necessary correction to the prior report history: the PR API's current head/commit count is authoritative for this run (**1f5b2bed... / 130 commits**). Earlier historical entries in this report describe earlier heads and should not be read as current metadata.
+
+Current evidence dispositions remain:
+- Public six-category catalogue: **PASS — snapshot only**.
+- Worldwide completeness and country/competition coverage: **PARTIAL**; no exhaustive global export.
+- Global catalogue pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised account-level proof.
+- Upcoming six-sport event samples: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL — bounded Cricsheet structural audits and prior football work only**.
+- Sport-specific live fields and identity/timestamp validation: **PARTIAL — schema/documentation and bounded historical checks; no live six-sport payload validation**.
+- Independent result verification: **PARTIAL — bounded prior football cross-check only; no new six-sport independent result sample**.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and observed market timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no comprehensive OctaNet-specific approval.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Cricsheet's executed audit remains limited to the named historical SA20 and CSA T20 Challenge archives. It establishes parsing and specified structural checks only, not worldwide cricket completeness, independent correctness of results, live fixtures, bookmaker markets or product rights. The CSA `player_of_match` omissions remain a feature-specific metadata limitation; do not impute them.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features. CI is software/security validation only and does not prove worldwide coverage. No credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment was performed.
