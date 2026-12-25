@@ -1773,3 +1773,32 @@ Public references:
 - https://parlay-api.com/v1/try/basketball_nba/odds
 - https://api.parlay-api.com/getting-started
 - https://parlay-api.com/pricing
+
+
+## Public provider recheck — 25 December 2026
+
+Fresh public documentation and diagnostic review was performed on 25 Dec 2026. No authenticated account was used, no API key was requested, and no metered odds or event request was made.
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-ARCHIVE-HEALTH-2026-12-25 | Public no-key `GET /v1/meta/source-quality` | **PARTIAL — archive/source-health metadata** | Retrieved in this review; payload generated **2026-12-24T06:15:19.726Z** for a 10-minute window. 47 total / 40 returned; archive 0; latest-state 0; pulse-only 47; reachability 46 OK / 0 degraded / 1 breach; price-write 0 OK / 0 degraded / 0 breach / 0 stale / 47 missing. Returned count 40 does not reconcile with 47 pulse-only. This endpoint describes archive/latest-state write visibility and reachability; it is not a target-event offer. |
+| PUB-PARLAY-LIVE-STATUS-2026-12-25 | Public live status snapshot | **PARTIAL — recent aggregator activity** | Publisher status search snapshot measured **2026-12-25T03:49:09Z**: 22/23 odds sources in range (15m), 41,943 odds writes in 15m, maximum 33 sports per source, 548,351 live prop writes and 278,284 archived prop closing lines in the preceding hour. The page says source health reflects each book's latest write, not every quote or endpoint. These aggregate counts do not identify an OctaNet target event or establish six-sport worldwide market coverage. They are not contradictory to the archive endpoint's 0 archive-source count because the surfaces measure different activity/retention signals. |
+| PUB-PARLAY-SIXSPORT-CATALOGUE-2026-12-25 | Public no-key `GET /v1/sports` | **PASS — catalogue snapshot only / PARTIAL global coverage** | Current public response includes examples for soccer, tennis, basketball, golf, cricket and Rugby League. Rugby Union/Sevens are not established by the observed rugby key (`rugbyleague_nrl`). No exhaustive global pagination, country/competition completeness export or upcoming-event sample was performed. |
+| PUB-PARLAY-BOOKMAKER-REGISTRY-2026-12-25 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry/configuration only** | Current registry includes active source entries but explicitly marks Betway Mozambique (`betway_mz`) and Bookmaker.eu (`bookmaker_eu`) as `data_status=no_data`. A configured bookmaker is not proof of a live offer on a specific event. |
+| PUB-PARLAY-MARKET-TUPLE-2026-12-25 | Event-linked bookmaker offer | **NOT TESTED** | No complete real event/bookmaker/market/selection identifier tuple, price, market status and observation timestamp was obtained. Public aggregate source activity is insufficient. |
+| PUB-PARLAY-ACCESS-RIGHTS-2026-12-25 | Free tier and data rights | **PARTIAL / BLOCKED** | Public documentation advertises a no-card free tier and limited public previews, but account-specific package entitlement remains BLOCKED. Docs distinguish narrow h2h widget display with attribution from broader display, redistribution, sublicensing, derived products and SLA requiring separate terms. No OctaNet-specific rights approval. |
+
+### Updated interpretation
+
+The public live status shows substantial recent aggregate feed activity, but the separate source-quality endpoint still reports no archive-backed priced rows and 47 pulse-only sources. Do not collapse these measurements: live activity does not establish archived price availability, and neither establishes an event-level market. The 40-returned versus 47-pulse-only discrepancy remains unresolved.
+
+Updated disposition: six-sport catalogue **PASS — snapshot only**; worldwide/country/competition completeness **PARTIAL**; global pagination **NOT TESTED**; account entitlement **BLOCKED**; upcoming six-sport event samples **NOT TESTED**; completed/historical samples **PARTIAL** from bounded prior work; sport-specific live fields and event identity/timestamp checks **PARTIAL — documentation only**; independent result verification **PARTIAL** from bounded prior football/Cricsheet work; actual bookmaker-market availability and complete bookmaker/event/market/selection identifiers/timestamps **NOT TESTED**; data rights **PARTIAL / NOT APPROVED**; verified sporting evidence and prediction eligibility **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/status
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://api.parlay-api.com/faq
