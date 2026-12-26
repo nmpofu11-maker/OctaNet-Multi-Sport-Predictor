@@ -1802,3 +1802,42 @@ References:
 - https://parlay-api.com/v1/sports
 - https://parlay-api.com/v1/bookmakers
 - https://api.parlay-api.com/faq
+
+
+
+## Verification recheck — 26 December 2026
+
+### GitHub PR and Actions
+
+A fresh GitHub connector check confirms PR #11 remains **OPEN and DRAFT**; the PR description explicitly says it is intentionally unmerged. The branch comparison against `main` reports **133 commits ahead, 1 behind**, and exactly the same ten added paths (the Cricsheet audit workflow/script and supporting documentation, six-sport discovery documents, Stage 0 report and two Stage 1 registers). No merge or production change was made. GitHub's current mergeability flag was not returned by the available PR search response in this check; do not infer it from the earlier value.
+
+Quality Checks **run #160**, run ID **51743171668**, completed **25 December 2026** with conclusion **FAILURE**. The job log checked out merge ref `9c818d1f8a83f43c06a9a9d499991be624d4a105`, which merges PR head `94d2e768de0bae3bd5ad853b35773a41e63b7ff3` into base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`. Node 24.12.0/npm 11.6.2; `npm ci` installed 385 packages; the pinned `@grpc/grpc-js 1.13.6` lock verification passed. The production audit failed with four production vulnerabilities (2 high, 2 critical): `es-toolkit >=1.26.0 <1.53.1` (GHSA-mc5p-3gj7-h877), Vite 8.3.0–8.3.6 (GHSA-p4f5-76q4-ffq7), `websocket-driver <=0.8.2` (eight advisories listed in the job log), and `ws 8.0.0–8.22.2` (GHSA-37g9-w4hg-h9qr). npm reported 13 total vulnerabilities (8 moderate, 2 high, 3 critical). Unit tests, TypeScript and production build were **SKIPPED** after the audit failure. No remediation was performed. Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/51743171668
+
+### Fresh ParlayAPI public diagnostics — 26 December review
+
+A new unauthenticated read of `GET /v1/meta/source-quality` returned payload generated **2026-12-25T06:54:43.681Z** for a 10-minute window: **47 total sources, 40 returned, 34 archive, 13 pulse-only, 0 latest-state**; reachability **44 OK / 3 degraded / 0 breach**; archive price-write **33 OK / 1 degraded / 0 breach / 0 stale / 13 missing**. The returned count (40) still does not reconcile with 34 archive + 13 pulse-only = 47. Compared with the last recorded 24 Dec observation (0 archive, 47 pulse-only, 0 price-write OK, 47 missing), this is a material recovery in archive-backed price-write visibility. It remains aggregator-wide source-health metadata, not proof of any target event's bookmaker offer or of six-sport global market coverage.
+
+The current public `GET /v1/sports` snapshot again shows active keys for soccer, tennis, basketball, golf, cricket and Rugby League. The visible rugby key is `rugbyleague_nrl`; this does not establish Rugby Union or Sevens. The public bookmaker registry still includes entries explicitly marked `data_status=no_data` (including Betway Mozambique). Registry/configuration is not an event-linked offer.
+
+Official ParlayAPI documentation now describes a per-book/per-sport parser-coverage matrix generated from real ingest activity in a trailing window, with market-key counts indicating parser-observed activity rather than promises. This is useful discovery evidence, but the review did not obtain a complete six-sport per-book matrix or reconcile any parser cell to a specific OctaNet event and timestamp. The changelog records a 24 Dec fix so NBA/NFL arbitrage, EV and best-bets routes read every game for selected books; this is a provider product change, not OctaNet validation. The changelog also states that its source-history sampler stopped writing in May 2026, so no continuous post-May historical source-health series should be claimed.
+
+References: https://parlay-api.com/v1/meta/source-quality ; https://parlay-api.com/v1/sports ; https://parlay-api.com/v1/bookmakers ; https://parlay-api.com/coverage ; https://parlay-api.com/changelog
+
+### Updated evidence disposition
+
+- Public six-sport catalogue: **PASS — active-key snapshot only**; worldwide completeness **PARTIAL**.
+- Country/competition completeness: **PARTIAL**; no exhaustive global export.
+- Global catalogue/event pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised OctaNet account proof.
+- Upcoming six-sport event payloads: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL**; bounded earlier Cricsheet structural audits and football checks only.
+- Sport-specific live fields and event identity/timestamp validation: **PARTIAL**; schema/documentation evidence, no live six-sport payload validation.
+- Independent sporting-result verification: **PARTIAL**; no new six-sport independent sample.
+- Aggregator source health: **PARTIAL — material archive price-write recovery in the 25 Dec generated snapshot**, but counts remain inconsistent and no target-event linkage.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and market observation timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no complete OctaNet-specific approval.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software validation only and does not prove global coverage. No account was created, no credentials were requested or exposed, no metered request or purchase was made, and no production integration, model/training change, data import, merge or deployment occurred.
