@@ -1893,3 +1893,51 @@ References:
 - Prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software/security validation only and does not prove worldwide coverage. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
+
+
+
+## Verification recheck — 28 December 2026
+
+### GitHub PR and branch
+
+GitHub PR search confirms PR #11 remains **OPEN and DRAFT**, and the PR body states it is intentionally unmerged. The current comparison of `main` with `docs/six-sport-data-collection-blueprint` reports **135 commits ahead and 1 behind**, with the same ten changed paths. No mergeability value was exposed in the current PR search response; no mergeability claim is made. No merge or production change was made.
+
+### GitHub Actions — new run #162
+
+Quality Checks run **#162**, ID **52067615985**, completed on 27 Dec 2026 with conclusion **FAILURE**. The actual job log shows checkout of merge ref `9f117d101f8798279eba98e23c6e311278f51e88`, merging PR head `d25a8442c7c5a7d5f647def64a92f62c305b1497` into base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`. Node 24.12.0/npm 11.6.2; `npm ci` installed 385 packages; the pinned `@grpc/grpc-js 1.13.6` lock verification passed. `npm audit --omit=dev --audit-level=high` failed on the same four production vulnerabilities (2 high, 2 critical): `es-toolkit >=1.26.0 <1.53.1` (GHSA-mc5p-3gj7-h877), Vite 8.3.0–8.3.6 (GHSA-p4f5-76q4-ffq7), `websocket-driver <=0.8.2` (eight advisories listed in the job log), and `ws 8.0.0–8.22.2` (GHSA-37g9-w4hg-h9qr). npm again reported 13 total vulnerabilities (8 moderate, 2 high, 3 critical). Unit tests, TypeScript and production build were **SKIPPED** after the audit failure. No remediation was performed. Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/52067615985
+
+### ParlayAPI public source-quality recheck
+
+A fresh retrieval during this review of `GET /v1/meta/source-quality` exposed a payload generated at **2026-12-27T06:14:52.658Z**, for a 10-minute window. It reports **48 total sources, 40 returned, 34 archive sources, 14 pulse-only sources, 0 latest-state sources**; reachability **47 OK / 1 degraded / 0 breach / 0 stale / 0 missing**; archive price-write **34 OK / 0 degraded / 0 breach / 0 stale / 14 missing**. The returned count (40) does not reconcile with 34 archive + 14 pulse-only = 48. This corrects the earlier 27 Dec entry, which cited a 04:03 UTC payload reporting 0 archive and 48 pulse-only. The later payload indicates archive-backed write activity had recovered to 34 sources by 06:14 UTC on 27 Dec. **It is not a current 28 Dec measurement**: its generated timestamp is more than 24 hours old at this review. No continuous health trend can be inferred from these isolated snapshots.
+
+The public sports catalogue remains a snapshot with examples in soccer, tennis, basketball, golf, cricket and Rugby League. The visible rugby key does not establish Rugby Union or Sevens. The bookmaker registry contains configured sources and entries explicitly marked `data_status=no_data`; neither configuration nor aggregate source health proves a target event's market. The documented per-book/per-sport parser-coverage matrix is based on observed ingest market keys, but the actual parser-coverage endpoint could not be retrieved in this review; no current six-sport matrix values are claimed.
+
+ParlayAPI's current public pricing documentation says customer-facing products, public display, redistribution, resale, sublicensing and derived products require a separate signed agreement beyond limited internal-use rights. No OctaNet-specific rights approval is available. Public plan descriptions are not account entitlement proof.
+
+References:
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/meta/parser-coverage?window_hours=72
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://parlay-api.com/coverage
+- https://parlay-api.com/pricing
+- https://parlay-api.com/changelog
+
+### Updated evidence disposition
+
+- Public six-sport catalogue: **PASS — active-key snapshot only**; worldwide completeness **PARTIAL**.
+- Country/competition completeness: **PARTIAL**; no exhaustive worldwide export.
+- Global catalogue/event pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised OctaNet account proof.
+- Upcoming six-sport event payloads: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL**; bounded earlier Cricsheet structural audits and football checks only.
+- Sport-specific live fields and event identity/timestamp validation: **PARTIAL**; schema/documentation only, no live six-sport payload validation.
+- Independent sporting-result verification: **PARTIAL**; no new six-sport independent sample.
+- Aggregator source health: **PARTIAL — latest retrieved snapshot is 27 Dec 06:14 UTC, with 34 archive sources and 34 successful archive price-write classifications; it is stale for 28 Dec and the returned-source arithmetic remains inconsistent**.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and market observation timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; separate signed agreement appears required for customer-facing/redistributed/derived use, and no OctaNet-specific approval exists.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software/security validation only and does not prove worldwide coverage. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
