@@ -1941,3 +1941,41 @@ References:
 - Prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software/security validation only and does not prove worldwide coverage. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
+
+
+
+## Verification recheck — 29 December 2026
+
+### GitHub PR and changed-file inventory
+
+GitHub's current PR metadata confirms PR #11 remains **OPEN, DRAFT and UNMERGED**. The head branch is `docs/six-sport-data-collection-blueprint`, head SHA `ee42cb7dffe342a396d0da957ea73d911b490ebc`; the PR reports **136 commits** and **10 changed files**. GitHub currently reports `mergeable=true` (this supersedes earlier observations where mergeability was false or unavailable). The comparison against `main` reports **136 commits ahead and 1 behind**. The ten changed paths are unchanged: the workflow, Cricsheet follow-up/runbook, data collection blueprint, first-release scope, global discovery strategy, Stage 0 report, both Stage 1 registers and isolated audit script. No merge or production change was made.
+
+### GitHub Actions — new run #163 on the current PR head
+
+The workflow lookup for exact PR head `ee42cb7dffe342a396d0da957ea73d911b490ebc` returned Quality Checks run **#163**, ID **52243245785**, completed with **FAILURE**. Its job checked out merge ref `efe756e63c1d0cd4b04f005da2c4a60a5fe3f8f9`, which merges the current PR head into base `e9ff0e8f15ca4ea331d889a7af823b8f756e6e71`. The actual job steps show checkout, Node.js 24.12.0 setup, dependency installation and pinned `@grpc/grpc-js 1.13.6` lock verification passed. `npm ci` installed 385 packages. The production audit `npm audit --omit=dev --audit-level=high` failed on four production dependency findings: high `es-toolkit >=1.26.0 <1.53.1` (GHSA-mc5p-3gj7-h877); critical Vite 8.3.0–8.3.6 (GHSA-p4f5-76q4-ffq7); critical `websocket-driver <=0.8.2` (eight advisories in the log); and high `ws 8.0.0–8.22.2` (GHSA-37g9-w4hg-h9qr). npm reported 13 vulnerabilities overall (8 moderate, 2 high, 3 critical). Unit tests, TypeScript and production build were **SKIPPED** after the audit failure. No remediation was performed. Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/52243245785
+
+### ParlayAPI public source-quality recheck
+
+A public no-key retrieval of `GET /v1/meta/source-quality` during this 29 Dec review returned a payload with `generated_at_ms=1798440837412`, equivalent to **2026-12-28T06:53:57.412Z**, for a 10-minute window. It reports **48 total sources, 40 returned, 34 archive sources, 0 latest-state sources and 14 pulse-only sources**. Reachability is **47 OK / 0 degraded / 1 breach / 0 stale / 0 missing**. Archive price-write status is **30 OK / 1 degraded / 3 breach / 0 stale / 14 missing**. Compared with the 27 Dec 06:14:52.658Z snapshot recorded above (34 archive, 34 price-write OK, 0 degraded, 0 breach, 14 missing; reachability 47 OK / 1 degraded), archive-source count remains 34 but price-write health has deteriorated: 34 OK to 30 OK, with 1 degraded and 3 breach. Reachability breach count is now 1. The response is generated on 28 Dec, not on the 29 Dec review date, so it is not a same-day live measurement. The source-count arithmetic remains inconsistent: 40 returned versus 34 archive + 14 pulse-only = 48. No target-event linkage or complete bookmaker/event/market/selection tuple is present.
+
+The public parser-coverage endpoint `GET /v1/meta/parser-coverage?window_hours=72` could not be retrieved by the web reader in this run; no current parser matrix values are claimed. The public book-coverage endpoint opened but its response was not exposed as inspectable rows, so no per-book/sport coverage conclusions are drawn from it. The public sports and bookmaker catalogue endpoints were reached, but this run did not yield inspectable event-level payloads or an exhaustive catalogue/pagination sequence. Aggregate source health and registry presence remain separate from actual event-linked market availability.
+
+### Updated evidence disposition
+
+- Public six-sport catalogue: **PASS — previously observed active-key snapshot only**; worldwide completeness **PARTIAL**. No new exhaustive catalogue proof.
+- Country/competition completeness: **PARTIAL**; no exhaustive worldwide export.
+- Global catalogue/event pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised OctaNet account proof.
+- Upcoming six-sport event payloads: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL**; bounded earlier Cricsheet structural audits and football checks only.
+- Sport-specific live fields and event identity/timestamp validation: **PARTIAL**; schema/documentation only, no live six-sport payload validation.
+- Independent sporting-result verification: **PARTIAL**; no new six-sport independent sample.
+- Aggregator source health: **PARTIAL — 28 Dec 06:53:57Z snapshot reports 34 archive sources, 30 price-write OK, 1 degraded, 3 breach and 14 missing; reachability 47 OK / 1 breach. Snapshot is not generated on 29 Dec and returned-source arithmetic remains inconsistent.**
+- Parser coverage: **NOT TESTED for current 72-hour matrix**; endpoint retrieval failed in this review.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and market observation timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no complete OctaNet-specific approval.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software/security validation only and does not prove worldwide coverage. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
