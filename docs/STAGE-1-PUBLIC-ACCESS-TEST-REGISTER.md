@@ -750,3 +750,32 @@ Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/run
 - Verified sporting evidence and prediction eligibility: **BLOCKED**.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. Odds remain market context only, never sporting evidence or model features.
+
+
+## Public documentation recheck — 30 December 2026
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-CATALOGUE-2026-12-30 | Public no-key `GET /v1/sports` | **PASS — snapshot only / PARTIAL for worldwide coverage** | Current public response exposes active entries in soccer, tennis, basketball, golf, cricket and Rugby League. Examples include ATP/WTA and selected Grand Slams, NBA/WNBA/NCAAB/EuroLeague, PGA Championship, IPL/Test cricket and NRL. No exhaustive country/competition export or pagination sequence was performed; Rugby Union and Sevens are not established. |
+| PUB-PARLAY-BOOKMAKERS-2026-12-30 | Public no-key `GET /v1/bookmakers` | **PARTIAL — registry only** | Configuration metadata, not event-level market availability. Betway Mozambique and Bookmaker.eu are explicitly `data_status=no_data`; no complete event/market/selection offer was obtained. |
+| PUB-PARLAY-HEALTH-2026-12-30 | Public no-key source-quality and parser-coverage endpoints | **NOT TESTED for current measurement** | Both endpoints were attempted but were inaccessible to the web retrieval tool. This is a retrieval limitation, not evidence of provider outage. No 30 Dec health or parser counts are claimed. Last usable source-quality payload in the report is dated 28 Dec 2026 06:53:57Z and is stale for this review. |
+| PUB-PARLAY-ENTITLEMENT-2026-12-30 | Public pricing, limits, getting-started and legal terms | **DOCUMENTATION CHECKED / ACCOUNT ENTITLEMENT BLOCKED** | Published Free tier: 1,000 credits/month, no card, up to 48 hours of historical lookback where records exist. Sports and event list endpoints are documented as free; odds calls consume credits. Full odds WebSocket/SSE requires Business tier or higher. These published facts do not prove an OctaNet account entitlement or authenticated successful response. |
+| PUB-PARLAY-RIGHTS-2026-12-30 | Public pricing and Terms of Service | **PARTIAL / NOT APPROVED** | Self-serve use is limited to internal processing; customer-facing display, redistribution, resale, sublicensing and commercial derived products require a separate signed agreement. No OctaNet-specific written rights approval exists. |
+
+References:
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/meta/parser-coverage?window_hours=72
+- https://parlay-api.com/pricing
+- https://api.parlay-api.com/limits
+- https://api.parlay-api.com/getting-started
+- https://api.parlay-api.com/legal/terms
+
+### Gate interpretation
+
+The public catalogue improves the dated active-key snapshot but does not establish worldwide completeness. The bookmaker registry remains configuration-only. Published free-tier limits do not remove the need for authorised account-level event samples, exact bookmaker/event/market/selection identifiers and observed timestamps. The rights terms are a material deployment constraint: a free or paid self-serve key alone does not authorise customer-facing or redistributed OctaNet output.
+
+The latest PR workflow is run #164 (ID 52462575255), created 29 Dec 2026 06:13:31Z against head `deb29c21477d6f78eebf0a05a453c530dd37bed3`; it failed the production dependency audit. Four findings were reported (high es-toolkit, critical Vite, critical websocket-driver, high ws); 13 total npm vulnerabilities were reported. Unit tests, TypeScript and build were skipped. This is software validation only, not coverage proof.
+
+Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate. Odds remain market context only, never sporting evidence or model features. No account was created, no credentials were requested, no paid or metered request was made, and no production integration or model/training change was made.
