@@ -1979,3 +1979,54 @@ The public parser-coverage endpoint `GET /v1/meta/parser-coverage?window_hours=7
 - Prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software/security validation only and does not prove worldwide coverage. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
+
+
+## Public documentation and catalogue recheck — 30 December 2026
+
+### Current public catalogue and bookmaker registry
+
+A fresh public retrieval of ParlayAPI's no-key sports catalogue on 30 December exposed active entries in soccer, tennis, basketball, golf, cricket and Rugby League. The visible examples include multiple soccer competitions, ATP/WTA and selected Grand Slams, NBA/WNBA/NCAAB/EuroLeague, PGA Championship, IPL/Test cricket and NRL. This is a current active-key snapshot only: it does not prove exhaustive country/competition coverage, catalogue pagination, event availability, or Rugby Union/Sevens coverage.
+
+The public bookmaker registry was also retrieved. It remains configuration metadata, not evidence of a market on a particular event. Betway Mozambique and Bookmaker.eu are explicitly marked `data_status=no_data`; their registry keys return empty results. No complete event-linked bookmaker/market/selection record was observed.
+
+The public source-quality and 72-hour parser-coverage endpoints were attempted during this review but were not accessible to the web retrieval tool. This is a retrieval limitation, not proof that the provider endpoints are down. No 30 December source-health or parser-coverage values are claimed. The latest usable source-health payload already recorded in this report remains dated 28 December 2026 06:53:57Z and must not be represented as a 30 December measurement.
+
+### Current public plan and rights documentation
+
+ParlayAPI's public documentation, updated 22 December 2026, advertises a Free tier with 1,000 credits per month, no card, and up to 48 hours of historical lookback where records exist. The provider states that the sports list and event list are free endpoints, while odds calls consume credits. Full odds WebSocket/SSE streaming is gated to Business and higher tiers; the separate live play-by-play stream has different tier access. These are published plan descriptions only, not OctaNet account entitlement or a successful authenticated request.
+
+The provider's current pricing and Terms state that self-serve access is limited to internal use. Customer-facing products, public display, redistribution, resale, sublicensing and commercial derived products require a separate signed agreement specifying the permitted use. No OctaNet-specific agreement or rights approval is available. No account was created, no credentials were requested, and no paid or metered request was made.
+
+References:
+- https://parlay-api.com/v1/sports
+- https://parlay-api.com/v1/bookmakers
+- https://parlay-api.com/v1/meta/source-quality
+- https://parlay-api.com/v1/meta/parser-coverage?window_hours=72
+- https://parlay-api.com/pricing
+- https://api.parlay-api.com/limits
+- https://api.parlay-api.com/legal/terms
+- https://api.parlay-api.com/getting-started
+
+### GitHub Actions correction — run #164
+
+The latest completed pull-request workflow is Quality Checks run **#164**, ID **52462575255**, created 29 December 2026 06:13:31Z against PR head `deb29c21477d6f78eebf0a05a453c530dd37bed3`. It completed **FAILURE**. Checkout, Node.js 24.12.0 setup, dependency installation and pinned `@grpc/grpc-js 1.13.6` lock verification passed. The production audit failed on four dependency findings: high `es-toolkit >=1.26.0 <1.53.1`; critical Vite 8.3.0–8.3.6; critical `websocket-driver <=0.8.2`; and high `ws 8.0.0–8.22.2`. npm reported 13 vulnerabilities overall (8 moderate, 2 high, 3 critical). Unit tests, TypeScript and production build were skipped. No remediation was performed.
+
+### Updated evidence disposition
+
+- Public six-sport catalogue: **PASS — current active-key snapshot only**; worldwide completeness **PARTIAL**.
+- Country/competition completeness: **PARTIAL**; no exhaustive export or pagination proof.
+- Global catalogue pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; public Free-tier description is not account proof.
+- Upcoming six-sport event payloads: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL**; bounded earlier audits only.
+- Sport-specific live fields and event identity/timestamps: **PARTIAL — documentation/schema only; no live six-sport validation**.
+- Independent result verification: **PARTIAL**; no new six-sport independent sample.
+- Bookmaker registry: **PARTIAL — configuration only; at least two entries explicitly no-data**.
+- Current source health/parser coverage: **NOT TESTED for 30 Dec**; endpoint retrieval was inaccessible to this web reader. Last usable source-health snapshot is 28 Dec and is stale.
+- Actual bookmaker-market availability: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and market observation timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; public terms require separate signed agreement for customer-facing/redistributed/derived use.
+- Verified sporting evidence: **BLOCKED**.
+- Prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software validation only and does not prove worldwide coverage. No purchase, production integration, model/training change, data import, merge or deployment occurred.
