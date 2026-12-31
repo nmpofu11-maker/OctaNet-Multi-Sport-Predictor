@@ -2030,3 +2030,46 @@ The latest completed pull-request workflow is Quality Checks run **#164**, ID **
 - Prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI is software validation only and does not prove worldwide coverage. No purchase, production integration, model/training change, data import, merge or deployment occurred.
+
+
+## Verification update — 31 December 2026
+
+### GitHub Actions — latest PR-head run
+
+PR #11 remains open, draft and unmerged. Its current head is `66549c0c4e20dfc15918a9bb000ed456be002694`; GitHub reports 139 commits, 10 changed files and mergeable=true. The latest workflow associated with this exact head is Quality Checks run **#165**, run ID **52692720383**, conclusion **FAILURE**.
+
+The actual job steps show checkout, Node setup, dependency installation and the pinned gRPC lock check succeeded. `npm audit --omit=dev --audit-level=high` failed. The production dependency audit reports:
+- High: `es-toolkit >=1.26.0 <1.53.1`.
+- Critical: Vite 8.3.0–8.3.6.
+- Critical: `websocket-driver <=0.8.2`.
+- High: `ws 8.0.0–8.22.2`.
+
+The full dependency installation reported 17 vulnerabilities (4 low, 8 moderate, 2 high, 3 critical); the production-only audit reported 8 (4 low, 2 high, 2 critical). Unit tests, TypeScript and production build were skipped after the audit failure. No dependency remediation was performed. This is software/security validation only, not sports coverage evidence.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/52692720383
+
+### Public parser-coverage matrix — additional catalogue evidence
+
+The publicly rendered ParlayAPI parser-coverage page currently describes a matrix of **31 books × 139 sport keys** and includes a `rugbyunion` sport key, alongside cricket, basketball, tennis and numerous soccer keys. This corrects any blanket statement that the public parser-coverage catalogue contains no Rugby Union key.
+
+Important limitation: the accessible page excerpt does not provide verifiable per-cell values or sample market names for the six-sport combinations. The matrix dimensions and presence of a key are catalogue-level evidence only. They do not establish that a particular bookmaker is actively returning a market for a real event, that every country/competition is covered, or that Rugby Union has usable market depth. No per-book/per-sport PASS is assigned from the page dimensions alone.
+
+Reference: https://api.parlay-api.com/coverage
+
+### Updated evidence disposition
+
+- PR #11 state: **OPEN / DRAFT / UNMERGED**; current head and 10-file scope checked.
+- Latest CI: **FAIL** — run #165 production dependency audit; tests, TypeScript and build **SKIPPED**.
+- Public parser-coverage catalogue: **PASS — matrix catalogue snapshot only** (31 books × 139 sport keys; `rugbyunion` key present); actual six-sport per-cell market depth **NOT TESTED**.
+- Worldwide event completeness and country/competition coverage: **PARTIAL**; no exhaustive global event export.
+- Global catalogue pagination: **NOT TESTED**.
+- Package/account entitlements: **BLOCKED**; no authorised account proof.
+- Upcoming six-sport event payloads: **NOT TESTED**.
+- Completed/historical samples: **PARTIAL**; bounded earlier audits only.
+- Sport-specific live fields and event identity/timestamps: **PARTIAL — schema/documentation only; no live six-sport validation**.
+- Independent result verification: **PARTIAL**; no new six-sport independent sample.
+- Actual bookmaker-market availability and complete bookmaker/event/market/selection identifiers/timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. No account was created, no paid or metered request was made, and no purchase, production integration, model/training change, data import, merge or deployment occurred.
