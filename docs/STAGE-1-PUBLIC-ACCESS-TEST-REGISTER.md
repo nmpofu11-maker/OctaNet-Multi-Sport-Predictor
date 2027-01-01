@@ -779,3 +779,17 @@ The public catalogue improves the dated active-key snapshot but does not establi
 The latest PR workflow is run #164 (ID 52462575255), created 29 Dec 2026 06:13:31Z against head `deb29c21477d6f78eebf0a05a453c530dd37bed3`; it failed the production dependency audit. Four findings were reported (high es-toolkit, critical Vite, critical websocket-driver, high ws); 13 total npm vulnerabilities were reported. Unit tests, TypeScript and build were skipped. This is software validation only, not coverage proof.
 
 Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate. Odds remain market context only, never sporting evidence or model features. No account was created, no credentials were requested, no paid or metered request was made, and no production integration or model/training change was made.
+
+
+## Public parser-coverage recheck — 1 January 2027
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-PARLAY-PARSER-COVERAGE-2027-01-01 | Public ParlayAPI coverage page; snapshot 2027-01-01T06:26:43Z; approximately six-hour window; 31 books | **PARTIAL — observed parser activity, not worldwide event coverage** | Visible soccer competition keys across multiple sources; basketball NBA/NCAAB keys across multiple sources; tennis keys (including Kalshi, Novig, PrizePicks and Underdog); cricket Big Bash/ODI/Test keys with Kalshi entries distinguished as prediction-market sources; Rugby Union Premiership/Six Nations/Top 14/URC with two market keys each on BallyBet and Betrivers CA. No golf key appears in the visible matrix. Counts are distinct parser market keys, not events or selections. No complete event/book/market/selection tuple or per-offer timestamp is exposed. |
+| PUB-PARLAY-SOURCE-QUALITY-2027-01-01 | Public no-key source-quality JSON | **NOT TESTED for current measurement** | Direct retrieval was unavailable to this review; no fresh source-health counts claimed. |
+| PUB-PARLAY-EVENT-MARKET-2027-01-01 | Event-linked bookmaker offers across six sports | **NOT TESTED** | Matrix is aggregate parser activity; no representative upcoming event payload, full identifier tuple or event-level timestamp verified. |
+| CI-PR11-RUN-166-2026-12-31 | GitHub Actions Quality Checks on PR head 39a3958340bb399bb2c03447ff80961a2bedce89 | **FAIL — software validation** | Run 52919246044: checkout, Node setup, dependency install and gRPC lock verification passed; production dependency audit failed; unit tests, TypeScript and production build skipped. Detailed package findings were not present in the returned job-step record. |
+
+Reference: https://api.parlay-api.com/coverage
+
+No package/account entitlement, global pagination, exhaustive country/competition coverage, event identity/timestamp reconciliation, independent six-sport result sample, full bookmaker/event/market/selection record or OctaNet-specific data-rights approval was obtained. Odds remain market context only, never sporting evidence or model features.
