@@ -2073,3 +2073,52 @@ Reference: https://api.parlay-api.com/coverage
 - Verified sporting evidence and prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. No account was created, no paid or metered request was made, and no purchase, production integration, model/training change, data import, merge or deployment occurred.
+
+
+## Verification update — 1 January 2027
+
+### PR #11 and latest CI
+
+PR #11 remains **OPEN / DRAFT / UNMERGED**. The current branch head remains `39a3958340bb399bb2c03447ff80961a2bedce89`; GitHub reports 140 commits and 10 changed files. The latest completed pull-request workflow is Quality Checks **run #166**, ID **52919246044**, created 2026-12-31T06:54:11Z against this exact head. It concluded **FAILURE**.
+
+The job-step record confirms checkout, Node setup, dependency installation and pinned gRPC lock verification succeeded. **Audit production dependencies** failed. Unit tests, TypeScript and production build were skipped. The connector's job-step response did not expose the audit's detailed package findings, so this update does not assume that the prior run's exact four findings are unchanged.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/52919246044
+
+### Fresh public parser-coverage snapshot — 1 January
+
+The public ParlayAPI coverage page was retrieved on 1 January. Its displayed snapshot is **2027-01-01T06:26:43Z**, covering approximately the preceding six hours and listing **31 books**. It describes counts as distinct parser-observed market keys, not merely configured integrations.
+
+Visible six-sport evidence in this snapshot includes:
+
+- **Soccer:** multiple competition keys on Superbet, Tenbet, Unibet, Betrivers, Parx and other sources; examples include EPL, Serie A, La Liga, Championship and other domestic competitions. Some displayed cell counts are substantial (for example Tenbet shows 50 for Serie A and 49 for EPL).
+- **Tennis:** Kalshi has one observed market key each for ATP, WTA and other tennis; Novig shows one for WTA; PrizePicks and Underdog show seven for tennis-other. Kalshi is a prediction-market source, not to be conflated with a conventional sportsbook.
+- **Basketball:** NBA is visible across multiple sources, including DraftKings (156), BetMGM (32), Betrivers (22), BallyBet (26), FanDuel (20), and others. NCAAB and other basketball keys also appear.
+- **Cricket:** the snapshot shows one observed key for Australia's Big Bash on FanDuel and one each for Big Bash, ODI and Test cricket on Kalshi. The Kalshi entries are prediction-market observations, not proof of conventional sportsbook coverage. This is narrow observed activity, not broad cricket-market completeness.
+- **Rugby Union:** BallyBet and Betrivers CA each show two observed market keys for Rugby Union Premiership, Six Nations, Top 14 and United Rugby Championship. This is materially stronger than a catalogue key alone, but remains parser-observed aggregate activity, not a supplied event-level offer with all identifiers.
+- **Golf:** no golf sport key appears in the visible 31-book, six-hour matrix. Current golf bookmaker-market availability is therefore **NOT OBSERVED in this snapshot**, not proof that no provider can ever cover golf.
+
+The page's own definitions state that 1+ is minimal, 5+ partial, 10+ solid, 25+ deep and 50+ comprehensive distinct market keys. A count is not a count of events, selections, countries or competitions. The matrix does not expose a verified OctaNet event-to-offer tuple or prove account entitlements, event identity, timestamps, result correctness or rights.
+
+Source: https://api.parlay-api.com/coverage
+
+### Current endpoint limitations
+
+Direct public retrieval of the source-quality and parser-coverage JSON endpoints was not available to this review. The coverage page itself supplied the dated six-hour snapshot above. No current source-health counts are claimed. The public sports and bookmaker catalogues remain catalogue/registry evidence; registry presence does not establish an offer, and entries marked no-data remain excluded from actual market counts.
+
+### Updated disposition
+
+- PR #11: **OPEN / DRAFT / UNMERGED**; 140 commits; 10 changed files.
+- Latest CI run #166: **FAIL** at production dependency audit; unit tests, TypeScript and build **SKIPPED**. Detailed audit package list not available from the returned job-step record.
+- Six-sport parser-observed market activity: **PARTIAL**; current dated six-hour matrix gives per-book/per-sport key counts for soccer, tennis, basketball, cricket and Rugby Union.
+- Rugby Union parser activity: **PARTIAL**; four competition keys observed across BallyBet and Betrivers CA, two market keys per listed book/competition.
+- Golf parser activity: **NOT OBSERVED** in this six-hour matrix.
+- Global catalogue pagination and exhaustive country/competition coverage: **NOT TESTED / PARTIAL**.
+- Upcoming event samples and event-level bookmaker offers: **NOT TESTED**.
+- Complete bookmaker/event/market/selection identifiers and observation timestamps: **NOT TESTED**.
+- Account/package entitlements: **BLOCKED**; no authorised account proof.
+- Independent sporting-result verification: **PARTIAL** from bounded prior work only; no new six-sport independent sample.
+- Data rights: **PARTIAL / NOT APPROVED**; no OctaNet-specific agreement.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI remains software validation only. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, prediction/model/training change, data import, merge or deployment occurred.
