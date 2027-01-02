@@ -2122,3 +2122,54 @@ Direct public retrieval of the source-quality and parser-coverage JSON endpoints
 - Verified sporting evidence and prediction eligibility: **BLOCKED**.
 
 Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. CI remains software validation only. No account was created, no credentials were requested or exposed, no paid or metered request was made, and no production integration, prediction/model/training change, data import, merge or deployment occurred.
+
+
+## Verification update — 2 January 2027
+
+### PR #11 and latest CI
+
+PR #11 remains **OPEN / DRAFT / UNMERGED**. The PR search result was updated 1 Jan 2027 06:36Z. The branch comparison against `main` reports **142 commits ahead, 1 behind and 10 changed files**. Latest verified PR-head commit remains `09c8b6593ea45f8518ff38205c7ef277e3edd677` (`docs: add 1 Jan public parser coverage evidence`); no later branch commit was established in this review.
+
+The latest associated pull-request workflow is Quality Checks **run #168**, ID **53101493880**, against merge commit `fdeb5c2382cd0292858de145e0b09295705f79cd`, which merges PR head `09c8b659...` into base `e9ff0e8f...`. It **FAILED** on 1 Jan 2027. Actual steps: checkout, Node 24.12.0, dependency installation and pinned gRPC 1.13.6 lock check passed; production dependency audit failed; unit tests, TypeScript and production build were skipped. The log reports 8 production vulnerabilities (4 low, 2 high, 2 critical), including:
+- `@grpc/grpc-js <=1.13.6` (advisory GHSA-f596-whhp-79r4), reached through Firebase Firestore dependencies;
+- `es-toolkit >=1.26.0 <1.53.1` (high);
+- Vite 8.3.0–8.3.6 (critical);
+- `websocket-driver <=0.8.2` (critical);
+- `ws 8.0.0–8.23.3` (high).
+
+The workflow reports 17 total installed-tree vulnerabilities (4 low, 8 moderate, 2 high, 3 critical). The gRPC lock check passing does not mean the pinned version passes the production audit: npm audit explicitly flags versions through 1.13.6. No dependency changes were made.
+
+Run: https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/53101493880
+
+### Fresh public bookmaker-source page — Unibet (BE)
+
+A public ParlayAPI source-specific coverage page was retrieved on 2 Jan. Its displayed latest observation is **2027-01-02 06:52 UTC**: newest Unibet (BE) row 15 seconds old and 32,920 rows in the preceding hour. It lists last-72-hour sports/markets including:
+- Soccer: numerous named competitions, including EPL, Serie A, La Liga, Ligue 1, Bundesliga, Champions League, FA Cup and several additional national leagues; market types moneyline and h2h.
+- Basketball: NBA; moneyline, h2h and spreads.
+- Tennis: ATP and WTA; moneyline and h2h.
+
+The page describes partial coverage and says some rows use sport keys absent from the public sports list. Each price is documented as carrying its own `last_update`. This is stronger source-specific, recent parser/write evidence than a bookmaker registry entry or aggregate book count. It remains provider-reported aggregate activity: the page does not expose a representative OctaNet event with bookmaker event ID, market ID, selection ID, price and per-offer timestamp. No authenticated OctaNet account request was made.
+
+Source: https://parlay-api.com/books/unibet_be
+
+### Provider changelog — 31 December
+
+The provider changelog dated 31 Dec reports improvements to `/v1/event-markets/search`: response time reduced from 9–11 seconds to about 3 seconds, repeated results may be served from a copy up to 90 seconds old, missing sources are named in `missing_sources`, and `price_read_at` identifies when prices were read. It also reports changes to historical final-score fields and the semantics of market `last_update`. These are provider release notes, not independently executed OctaNet tests. They identify fields and freshness behaviour that a future permitted sample should verify.
+
+Source: https://parlay-api.com/changelog
+
+### Updated dispositions
+
+- Public six-sport catalogue: **PASS — snapshot only**; worldwide completeness **PARTIAL**.
+- Source-specific bookmaker activity: **PARTIAL** — Unibet (BE) reports recent soccer, NBA and ATP/WTA parser rows and market types; not an event-linked offer sample.
+- Global pagination and exhaustive country/competition coverage: **NOT TESTED / PARTIAL**.
+- Package/account entitlements: **BLOCKED**; no authorised OctaNet account proof.
+- Upcoming/completed/historical event samples across all six sports: **NOT TESTED / PARTIAL**; existing historical audits remain bounded.
+- Sport-specific fields and event identity/timestamps: **PARTIAL** — schemas/provider documentation only; no six-sport live payload reconciliation.
+- Independent result verification: **PARTIAL** from bounded prior work only.
+- Actual event-level bookmaker availability and complete bookmaker/event/market/selection identifiers with per-offer timestamps: **NOT TESTED**.
+- Data rights: **PARTIAL / NOT APPROVED**; no OctaNet-specific signed rights approval.
+- CI run #168: **FAIL**; unit tests, TypeScript and production build **SKIPPED**.
+- Verified sporting evidence and prediction eligibility: **BLOCKED**.
+
+Odds remain market context only, never sporting evidence or model features. Fixture discovery, actual bookmaker-market availability, verified sporting evidence and prediction eligibility remain separate gates. No account was created, no credentials were requested or exposed, no paid/metered request was made, and no production integration, model/training change, data import, merge or deployment occurred.
