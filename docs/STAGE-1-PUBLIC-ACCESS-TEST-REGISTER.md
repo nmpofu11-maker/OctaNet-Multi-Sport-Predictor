@@ -793,3 +793,19 @@ Fixture discovery, actual bookmaker-market availability, verified sporting evide
 Reference: https://api.parlay-api.com/coverage
 
 No package/account entitlement, global pagination, exhaustive country/competition coverage, event identity/timestamp reconciliation, independent six-sport result sample, full bookmaker/event/market/selection record or OctaNet-specific data-rights approval was obtained. Odds remain market context only, never sporting evidence or model features.
+
+
+## Public bookmaker-source recheck — 2 January 2027
+
+| Test ID | Source / scope | Status | Actual evidence and limitation |
+|---|---|---|---|
+| PUB-UNIBET-BE-SOURCE-2027-01-02 | Public ParlayAPI source page for Unibet (BE); observation 2027-01-02 06:52 UTC | **PARTIAL — recent source-specific aggregate activity** | Page reports newest row 15 seconds old and 32,920 rows in the last hour. Last-72-hour rows include named soccer competitions with moneyline/h2h, NBA with moneyline/h2h/spreads, and ATP/WTA with moneyline/h2h. Each price is said to carry `last_update`. This is provider-reported aggregate activity, not an OctaNet event-linked bookmaker offer. No event ID, market ID, selection ID and per-offer timestamp tuple was captured. |
+| PUB-PARLAY-CHANGELOG-2026-12-31 | Provider changelog, 31 Dec 2026 | **PARTIAL — documentation only** | Provider describes `/v1/event-markets/search` freshness via `price_read_at`, `missing_sources`, and a repeated-search cache up to 90 seconds; market `last_update` semantics also changed. Not independently tested by OctaNet. |
+| CI-PR11-RUN-168-2027-01-01 | GitHub Actions Quality Checks; PR merge ref for head `09c8b659...` | **FAIL — software validation** | Run 53101493880. Checkout, Node setup, npm ci and gRPC lock check passed; production audit failed. Audit lists @grpc/grpc-js <=1.13.6 (through Firebase dependencies), es-toolkit, Vite, websocket-driver and ws. Unit tests, TypeScript and build skipped. |
+
+References:
+- https://parlay-api.com/books/unibet_be
+- https://parlay-api.com/changelog
+- https://github.com/nmpofu11-maker/OctaNet-Multi-Sport-Predictor/actions/runs/53101493880
+
+No account entitlement, global pagination, exhaustive country/competition export, six-sport upcoming event payload, independent six-sport result reconciliation, complete event-linked bookmaker/market/selection tuple, or OctaNet-specific rights approval was obtained. Odds remain market context only, never sporting evidence or model features.
